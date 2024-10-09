@@ -22,6 +22,7 @@ public class Main {
 		
 		// Presentation Layer Objects
 		iViewGUIPO viewGUIPO = new ViewGUIPO(kalimaEditorBO);
+		
 	}
 
 }
