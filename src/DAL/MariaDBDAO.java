@@ -1,5 +1,5 @@
 package DAL;
 
-public class MariaDBDAO {
+public class MariaDBDAO implements iMariaDBDAO {
 
 }

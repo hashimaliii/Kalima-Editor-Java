@@ -1,5 +1,11 @@
 package PL;
 
-public class ViewGUIPO {
+import BLL.iKalimaEditorBO;
 
+public class ViewGUIPO implements iViewGUIPO {
+	iKalimaEditorBO kalimaEditorBO;
+	
+	public ViewGUIPO(iKalimaEditorBO kalimaEditorBO) {
+		this.kalimaEditorBO = kalimaEditorBO;
+	}
 }
