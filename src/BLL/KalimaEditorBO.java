@@ -1,9 +1,16 @@
 package BLL;
 
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
+
+import javax.swing.JFileChooser;
 
 import DAL.iDAO;
-import DTO.File;
+import DTO.FileDTO;
 
 public class KalimaEditorBO implements iKalimaEditorBO {
 
@@ -17,9 +24,9 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	public boolean createFile(String nameOfFile, String content) {
 		try {
 			String hashHexa = TextHashCalculator.calculateHash(content);
-			List<File> files = dao.getFilesFromMariaDB();
+			List<FileDTO> files = dao.getFilesFromMariaDB();
 			
-			for (File file: files) {
+			for (FileDTO file: files) {
 				if (file.getHash().contentEquals(hashHexa))
 				{
 					return false;
@@ -57,5 +64,6 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 			return false;
 		}
 	}
+	
 
 }
