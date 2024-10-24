@@ -2,7 +2,7 @@ package DAL;
 
 import java.util.List;
 
-import DTO.File;
+import DTO.FileDTO;
 
 public class DAO implements iDAO {
 	iMariaDBDAO mariaDBDAO;
@@ -27,7 +27,7 @@ public class DAO implements iDAO {
 	}
 
 	@Override
-	public List<File> getFilesFromMariaDB() {
+	public List<FileDTO> getFilesFromMariaDB() {
 		return mariaDBDAO.getFilesFromMariaDB();
 	}
 }

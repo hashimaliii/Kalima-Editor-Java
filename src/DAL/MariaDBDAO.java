@@ -7,7 +7,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-import DTO.File;
+import DTO.FileDTO;
 
 public class MariaDBDAO implements iMariaDBDAO {
 
@@ -90,9 +90,9 @@ public class MariaDBDAO implements iMariaDBDAO {
 	}
 
 	@Override
-	public List<File> getFilesFromMariaDB() {
+	public List<FileDTO> getFilesFromMariaDB() {
 
-		List<File> files = new ArrayList<>();
+		List<FileDTO> files = new ArrayList<>();
 		String query = "SELECT * FROM files";
 
 	    try (Connection conn = DriverManager.getConnection(URL, USERNAME, PASSWORD); PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -104,7 +104,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 				String name = rs.getString("name");
 				String hash = rs.getString("hash");
 				String content = rs.getString("content");
-				files.add(new File(id, name, hash, content));
+				files.add(new FileDTO(id, name, hash, content));
 			}
 			
 			return files;

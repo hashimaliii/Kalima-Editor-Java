@@ -1,16 +1,21 @@
 package DTO;
 
-public class File {
-	int id;
-	String name;
-	String hash;
-	String content;
+public class FileDTO {
+	int id; // Table ID/ Primary Key
+	String name; // FileName
+	String hash; // File Hash
+	String content; // File Content
 	
-	public File(int id, String name, String hash, String content) {
-		this.id = id;
-		this.name = name;
-		this.hash = hash;
-		this.content = content;
+	public FileDTO(String name, String content) {
+		this.setName(name);
+		this.setContent(content);
+	}
+	
+	public FileDTO(int id, String name, String hash, String content) {
+		this.setId(id);
+		this.setName(name);
+		this.setHash(hash);
+		this.setContent(content);
 	}
 
 	public int getId() {
