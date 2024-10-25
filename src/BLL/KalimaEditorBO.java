@@ -1,13 +1,7 @@
 package BLL;
 
-import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
-
-import javax.swing.JFileChooser;
 
 import DAL.iDAO;
 import DTO.FileDTO;
@@ -45,7 +39,6 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	public boolean updateFile(int id, String nameOfFile, String content) {
 		try {
 			String hashHexa = TextHashCalculator.calculateHash(content);
-			
 			return dao.updateFileIntoMariaDB(id, nameOfFile, hashHexa, content);
 		}
 		catch (Exception e) {
@@ -64,6 +57,29 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 			return false;
 		}
 	}
-	
+
+	@Override
+	public List<FileDTO> getfile(String id) {
+		if(id.contentEquals("")) {
+			return dao.getFilesFromMariaDB();
+		}
+		else {
+			try {
+				int ID = Integer.parseInt(id);
+				List<FileDTO> files = dao.getFilesFromMariaDB();
+				for(int i = 0; i < files.size(); ++i) {
+					if(files.get(i).getId() == ID) {
+						List<FileDTO> file = new ArrayList<>();
+						file.add(files.get(i));
+						return file;
+					}
+				}
+			}
+			catch(Exception e) {
+				return null;
+			}
+		}
+		return null;
+	}
 
 }
