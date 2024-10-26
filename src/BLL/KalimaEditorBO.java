@@ -1,6 +1,5 @@
 package BLL;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import DAL.iDAO;
@@ -17,17 +16,7 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	@Override
 	public boolean createFile(String nameOfFile, String content) {
 		try {
-			String hashHexa = TextHashCalculator.calculateHash(content);
-			List<FileDTO> files = dao.getFilesFromMariaDB();
-			
-			for (FileDTO file: files) {
-				if (file.getHash().contentEquals(hashHexa))
-				{
-					return false;
-				}
-			}
-			
-			return dao.createFileIntoMariaDB(nameOfFile, hashHexa, content);
+			return dao.createFileIntoMariaDB(nameOfFile, content);
 		}
 		catch (Exception e) {
 //			System.out.println(e.getMessage());
@@ -38,8 +27,7 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	@Override
 	public boolean updateFile(int id, String nameOfFile, String content) {
 		try {
-			String hashHexa = TextHashCalculator.calculateHash(content);
-			return dao.updateFileIntoMariaDB(id, nameOfFile, hashHexa, content);
+			return dao.updateFileIntoMariaDB(id, nameOfFile, content);
 		}
 		catch (Exception e) {
 //			System.out.println(e.getMessage());
@@ -59,27 +47,18 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	}
 
 	@Override
-	public List<FileDTO> getfile(String id) {
-		if(id.contentEquals("")) {
-			return dao.getFilesFromMariaDB();
-		}
-		else {
-			try {
-				int ID = Integer.parseInt(id);
-				List<FileDTO> files = dao.getFilesFromMariaDB();
-				for(int i = 0; i < files.size(); ++i) {
-					if(files.get(i).getId() == ID) {
-						List<FileDTO> file = new ArrayList<>();
-						file.add(files.get(i));
-						return file;
-					}
-				}
-			}
-			catch(Exception e) {
-				return null;
-			}
-		}
-		return null;
+	public FileDTO getFile(int id) {
+		return dao.getFileFromMariaDB(id);
+	}
+
+	@Override
+	public List<FileDTO> getFiles() {
+		return dao.getFilesFromMariaDB();
+	}
+
+	@Override
+	public boolean importFiles() {
+		return dao.importFilesIntoMariaDB();
 	}
 
 }

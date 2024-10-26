@@ -22,6 +22,7 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 
 import BLL.iKalimaEditorBO;
+import DAL.BrowseFiles;
 import DTO.FileDTO;
 
 public class ViewGUIPO implements iViewGUIPO {
@@ -69,21 +70,13 @@ public class ViewGUIPO implements iViewGUIPO {
 		importFileButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				List<FileDTO> files = BrowseFiles.browseFiles();
-				
-				for (FileDTO file: files) {
-
-					String nameOfFile = file.getName();
-					String content = file.getContent();
-					boolean result = kalimaEditorBO.createFile(nameOfFile, content);
-				}
+				boolean result = kalimaEditorBO.importFiles();
 			}
 		});
 
 		saveFileButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				System.out.print(textArea.getText());
 				boolean result = kalimaEditorBO.updateFile(id, name, textArea.getText());
 			}
 		});
@@ -98,9 +91,9 @@ public class ViewGUIPO implements iViewGUIPO {
 		openListFileButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				List<FileDTO> files = kalimaEditorBO.getfile("");
+				List<FileDTO> files = kalimaEditorBO.getFiles();
 				if(files == null) {
-					label.setText("File not found");
+					label.setText("Files not found");
 					dialogueBox.add(label);
 					dialogueBox.setVisible(true);
 					dialogueBox.setBounds(20, 20, 50, 60);
@@ -135,9 +128,8 @@ public class ViewGUIPO implements iViewGUIPO {
 		                        id = Integer.parseInt(st_id);
 		                        name = target.getValueAt(row, 0).toString();
 		                        
-		    			        List<FileDTO> files = new ArrayList<>();
-		    			        files = kalimaEditorBO.getfile(st_id);
-		    			        if(files == null) {
+		    			        FileDTO file = kalimaEditorBO.getFile(id);
+		    			        if(file == null) {
 		    						label.setText("File not found");
 		    						dialogueBox.add(label);
 		    						dialogueBox.setVisible(true);
@@ -152,8 +144,8 @@ public class ViewGUIPO implements iViewGUIPO {
 		    						frame.add(textArea);
 		    						title.setText(name);
 
-		    						textArea.setText(files.get(0).getContent());
-		    						System.out.print(files.get(0).getContent());
+		    						textArea.setText(file.getContent());
+//		    						System.out.print(files.get(0).getContent());
 		    						title.setPreferredSize(new Dimension(280, 20));
 		    						textArea.setPreferredSize(new Dimension(610, 680));
 		    						textArea.setLineWrap(true);

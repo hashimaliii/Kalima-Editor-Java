@@ -32,7 +32,7 @@ public class FileDTO {
 		this.setModifiedDate(modifiedDate);
 	}
 	
-	public FileDTO(String name, String content, String hash, String createdDate, String modifiedDate) {
+	public FileDTO(int id, String name, String content, String hash, String createdDate, String modifiedDate) {
 		this.setName(name);
 		this.setContent(content);
 		this.setHash(hash);
