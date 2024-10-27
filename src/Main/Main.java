@@ -1,6 +1,8 @@
 package Main;
 
+import BLL.BO;
 import BLL.KalimaEditorBO;
+import BLL.iBO;
 import BLL.iKalimaEditorBO;
 import DAL.DAO;
 import DAL.MariaDBDAO;
@@ -19,9 +21,10 @@ public class Main {
 		
 		// Business Logic Layer Objects
 		iKalimaEditorBO kalimaEditorBO = new KalimaEditorBO(dao);
+		iBO bo = new BO(kalimaEditorBO);
 		
 		// Presentation Layer Objects
-		iViewGUIPO viewGUIPO = new ViewGUIPO(kalimaEditorBO);
+		iViewGUIPO viewGUIPO = new ViewGUIPO(bo);
 		
 	}
 
