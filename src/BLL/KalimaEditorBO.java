@@ -25,9 +25,9 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	}
 
 	@Override
-	public boolean updateFile(int id, String nameOfFile, String content) {
+	public boolean updateFile(int file_id, int page_number, String nameOfFile, String content) {
 		try {
-			return dao.updateFileIntoMariaDB(id, nameOfFile, content);
+			return dao.updateFilePageIntoMariaDB(file_id, page_number, nameOfFile, content);
 		}
 		catch (Exception e) {
 //			System.out.println(e.getMessage());

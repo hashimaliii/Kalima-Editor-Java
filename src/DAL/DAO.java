@@ -17,8 +17,8 @@ public class DAO implements iDAO {
 	}
 
 	@Override
-	public boolean updateFileIntoMariaDB(int id, String nameOfFile, String content) {
-		return mariaDBDAO.updateFileIntoMariaDB(id, nameOfFile, content);
+	public boolean updateFilePageIntoMariaDB(int file_id, int page_number, String nameOfFile, String content) {
+		return mariaDBDAO.updateFilePageIntoMariaDB(file_id, page_number, nameOfFile, content);
 	}
 
 	@Override

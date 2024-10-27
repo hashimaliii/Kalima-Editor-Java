@@ -77,7 +77,10 @@ public class ViewGUIPO implements iViewGUIPO {
 		saveFileButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				boolean result = kalimaEditorBO.updateFile(id, name, textArea.getText());
+				int file_id = id; // Give current opened file id here
+				int page_number = 1; // Give current opened page number here
+				name = title.getText();
+				boolean result = kalimaEditorBO.updateFile(file_id, page_number, name, textArea.getText());
 			}
 		});
 
