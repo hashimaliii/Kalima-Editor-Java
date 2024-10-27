@@ -12,13 +12,13 @@ public class DAO implements iDAO {
 	}
 
 	@Override
-	public boolean createFileIntoMariaDB(String nameOfFile, String hash, String content) {
-		return mariaDBDAO.createFileIntoMariaDB(nameOfFile, hash, content);
+	public boolean createFileIntoMariaDB(String nameOfFile, String content) {
+		return mariaDBDAO.createFileIntoMariaDB(nameOfFile, content);
 	}
 
 	@Override
-	public boolean updateFileIntoMariaDB(int id, String nameOfFile, String hash, String content) {
-		return mariaDBDAO.updateFileIntoMariaDB(id, nameOfFile, hash, content);
+	public boolean updateFilePageIntoMariaDB(int file_id, int page_number, String nameOfFile, String content) {
+		return mariaDBDAO.updateFilePageIntoMariaDB(file_id, page_number, nameOfFile, content);
 	}
 
 	@Override
@@ -30,4 +30,15 @@ public class DAO implements iDAO {
 	public List<FileDTO> getFilesFromMariaDB() {
 		return mariaDBDAO.getFilesFromMariaDB();
 	}
+
+	@Override
+	public FileDTO getFileFromMariaDB(int id) {
+		return mariaDBDAO.getFileFromMariaDB(id);
+	}
+	
+	@Override
+	public boolean importFilesIntoMariaDB() {
+		return mariaDBDAO.importFilesIntoMariaDB();
+	}
+	
 }

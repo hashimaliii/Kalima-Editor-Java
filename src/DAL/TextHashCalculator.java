@@ -1,4 +1,4 @@
-package BLL;
+package DAL;
 
 import java.security.MessageDigest;
 import java.nio.charset.StandardCharsets;
