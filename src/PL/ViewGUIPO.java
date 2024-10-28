@@ -6,7 +6,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JButton;
@@ -21,11 +20,11 @@ import javax.swing.JTextArea;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 
-import BLL.iKalimaEditorBO;
+import BLL.iBO;
 import DTO.FileDTO;
 
 public class ViewGUIPO implements iViewGUIPO {
-	iKalimaEditorBO kalimaEditorBO;
+	iBO bo;
 
 	JScrollPane scrollPane = null;
 	JTable table;
@@ -38,8 +37,8 @@ public class ViewGUIPO implements iViewGUIPO {
 	
 	String name;
 	int id;
-	public ViewGUIPO(iKalimaEditorBO kalimaEditorBO) {
-		this.kalimaEditorBO = kalimaEditorBO;
+	public ViewGUIPO(iBO bo) {
+		this.bo = bo;
 
 		createFileButton = new JButton("Create New File");
 		importFileButton = new JButton("Import File");
@@ -62,45 +61,40 @@ public class ViewGUIPO implements iViewGUIPO {
 			public void actionPerformed(ActionEvent e) {
 				String nameOfFile = JOptionPane.showInputDialog("Enter File Name: ");
 				String content = JOptionPane.showInputDialog("Enter File Content: ");
-				boolean result = kalimaEditorBO.createFile(nameOfFile, content);
+				boolean result = bo.createFile(nameOfFile, content);
 			}
 		});
 
 		importFileButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				List<FileDTO> files = BrowseFiles.browseFiles();
-				
-				for (FileDTO file: files) {
-
-					String nameOfFile = file.getName();
-					String content = file.getContent();
-					boolean result = kalimaEditorBO.createFile(nameOfFile, content);
-				}
+				boolean result = bo.importFiles();
 			}
 		});
 
 		saveFileButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				System.out.print(textArea.getText());
-				boolean result = kalimaEditorBO.updateFile(id, name, textArea.getText());
+				int file_id = id; // Give current opened file id here
+				int page_number = 1; // Give current opened page number here
+				name = title.getText();
+				boolean result = bo.updateFile(file_id, page_number, name, textArea.getText());
 			}
 		});
 
 		deleteFileButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				boolean result = kalimaEditorBO.deleteFile(id);
+				boolean result = bo.deleteFile(id);
 			}
 		});
 		
 		openListFileButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				List<FileDTO> files = kalimaEditorBO.getfile("");
+				List<FileDTO> files = bo.getFiles();
 				if(files == null) {
-					label.setText("File not found");
+					label.setText("Files not found");
 					dialogueBox.add(label);
 					dialogueBox.setVisible(true);
 					dialogueBox.setBounds(20, 20, 50, 60);
@@ -135,9 +129,8 @@ public class ViewGUIPO implements iViewGUIPO {
 		                        id = Integer.parseInt(st_id);
 		                        name = target.getValueAt(row, 0).toString();
 		                        
-		    			        List<FileDTO> files = new ArrayList<>();
-		    			        files = kalimaEditorBO.getfile(st_id);
-		    			        if(files == null) {
+		    			        FileDTO file = bo.getFile(id);
+		    			        if(file == null) {
 		    						label.setText("File not found");
 		    						dialogueBox.add(label);
 		    						dialogueBox.setVisible(true);
@@ -152,8 +145,8 @@ public class ViewGUIPO implements iViewGUIPO {
 		    						frame.add(textArea);
 		    						title.setText(name);
 
-		    						textArea.setText(files.get(0).getContent());
-		    						System.out.print(files.get(0).getContent());
+		    						textArea.setText(file.getContent());
+//		    						System.out.print(files.get(0).getContent());
 		    						title.setPreferredSize(new Dimension(280, 20));
 		    						textArea.setPreferredSize(new Dimension(610, 680));
 		    						textArea.setLineWrap(true);

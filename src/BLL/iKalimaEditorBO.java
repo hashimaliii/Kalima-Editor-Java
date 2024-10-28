@@ -7,7 +7,9 @@ import DTO.FileDTO;
 public interface iKalimaEditorBO {
 
 	public boolean createFile(String nameOfFile, String content);
-	public boolean updateFile(int id, String nameOfFile, String content);
+	public boolean updateFile(int file_id, int page_number, String nameOfFile, String content);
 	public boolean deleteFile(int id);
-	List<FileDTO> getfile(String id);
+	public boolean importFiles();
+	public List<FileDTO> getFiles();
+	public FileDTO getFile(int id);
 }
