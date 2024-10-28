@@ -90,7 +90,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 //	            System.out.println("File successfully inserted into the database.");
 //				return true;
 			} else {
-				throw new Exception("row not updated");
+				throw new Exception("file row not inserted");
 			}
 
 			query = "SELECT id from files WHERE hash = ?";
@@ -106,8 +106,8 @@ public class MariaDBDAO implements iMariaDBDAO {
 				query = "INSERT INTO pages (file_id, page_number, content) VALUES (?, ?, ?)";
 				stmt = conn.prepareStatement(query);
 				stmt.setInt(1, id); // Set the name of the file
-				stmt.setInt(2, pages.get(i).getPage_number()); // Set the hash of the file content
-				stmt.setString(3 , pages.get(i).getContent()); // Set the hash of the file content
+				stmt.setInt(2, pages.get(i).getPage_number()); // Set the page_number of the file page
+				stmt.setString(3 , pages.get(i).getContent()); // Set the content of the file pages
 
 				rowsInserted = stmt.executeUpdate();
 
@@ -115,7 +115,32 @@ public class MariaDBDAO implements iMariaDBDAO {
 //		            System.out.println("File successfully inserted into the database.");
 //					return true;
 				} else {
-					throw new Exception("row not updated");
+					throw new Exception("pages row not inserted");
+				}
+				
+				query = "SELECT id from pages WHERE file_id = ? AND page_number = ?";
+				stmt = conn.prepareStatement(query);
+				stmt.setInt(1, id);
+				stmt.setInt(2, pages.get(i).getPage_number()); // Set the page_number of the file page
+				ResultSet rsPages = stmt.executeQuery();
+				rsPages.next();
+				int page_id = rsPages.getInt("id");
+				
+				String transliterationOfPage = Transliteration.transliterate(pages.get(i).getContent());
+				
+				// Creating Pages in DB
+				query = "INSERT INTO transliterated_pages (page_id, content) VALUES (?, ?)";
+				stmt = conn.prepareStatement(query);
+				stmt.setInt(1, page_id); // Set the name of the file
+				stmt.setString(2, transliterationOfPage); // Set the content of the file pages transliterated
+
+				rowsInserted = stmt.executeUpdate();
+
+				if (rowsInserted > 0) {
+//		            System.out.println("File successfully inserted into the database.");
+//					return true;
+				} else {
+					throw new Exception("transliterated row not inserted");
 				}
 			}
 			
@@ -176,6 +201,30 @@ public class MariaDBDAO implements iMariaDBDAO {
 				
 			} else {
 				throw new Exception("page row not updated");
+			}
+			
+			query = "SELECT id from pages WHERE file_id = ? AND page_number = ?";
+			stmt = conn.prepareStatement(query);
+			stmt.setInt(1, file_id);
+			stmt.setInt(2, page_number); // Set the page_number of the file page
+			ResultSet rsPages = stmt.executeQuery();
+			rsPages.next();
+			int page_id = rsPages.getInt("id");
+			
+			query = "UPDATE transliterated_pages SET content = ? WHERE page_id = ?";
+			stmt = conn.prepareStatement(query);
+
+			String transliterationOfPage = Transliteration.transliterate(content);
+			stmt.setString(1, transliterationOfPage); // Set the file name to update the content for
+//	        stmt.setString(2, hash);		// Set the updated hash
+			stmt.setInt(2, page_id); // Set the page_id to update the content for
+
+			rowsUpdated = stmt.executeUpdate();
+			if (rowsUpdated > 0) {
+//	            System.out.println("File content successfully updated in the database.");
+				
+			} else {
+				throw new Exception("transliterated page row not updated");
 			}
 			
 			conn.commit();
