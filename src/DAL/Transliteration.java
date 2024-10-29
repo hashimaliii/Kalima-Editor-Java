@@ -9,35 +9,40 @@ public class Transliteration {
 
     static {
 
-        arabicToLatinMap.put('ا', "a");
+        arabicToLatinMap.put('ا', "aa"); // "a" as in dad
         arabicToLatinMap.put('ب', "b");
         arabicToLatinMap.put('ت', "t");
-        arabicToLatinMap.put('ث', "th");
+        arabicToLatinMap.put('ث', "th"); // as in "think"
         arabicToLatinMap.put('ج', "j");
-        arabicToLatinMap.put('ح', "h");
+        arabicToLatinMap.put('ح', "H"); // aspirated h
         arabicToLatinMap.put('خ', "kh");
         arabicToLatinMap.put('د', "d");
-        arabicToLatinMap.put('ذ', "dh");
+        arabicToLatinMap.put('ذ', "dh"); // as in "this"
         arabicToLatinMap.put('ر', "r");
         arabicToLatinMap.put('ز', "z");
         arabicToLatinMap.put('س', "s");
         arabicToLatinMap.put('ش', "sh");
-        arabicToLatinMap.put('ص', "s");
-        arabicToLatinMap.put('ض', "d");
-        arabicToLatinMap.put('ط', "t");
-        arabicToLatinMap.put('ظ', "dh");
+        arabicToLatinMap.put('ص', "S"); // "S" but darkens the "a"
+        arabicToLatinMap.put('ض', "D"); // "D" but darkens the "a"
+        arabicToLatinMap.put('ط', "T"); // "T" but darkens the "a"
+        arabicToLatinMap.put('ظ', "DH"); // "DH" darkens the "a"
         arabicToLatinMap.put('ع', "a");
-        arabicToLatinMap.put('غ', "gh");
+        arabicToLatinMap.put('غ', "gh"); // no equivalent
         arabicToLatinMap.put('ف', "f");
-        arabicToLatinMap.put('ق', "q");
+        arabicToLatinMap.put('ق', "q"); // no equivalent
         arabicToLatinMap.put('ك', "k");
         arabicToLatinMap.put('ل', "l");
         arabicToLatinMap.put('م', "m");
         arabicToLatinMap.put('ن', "n");
         arabicToLatinMap.put('ه', "h");
-        arabicToLatinMap.put('و', "w");
-        arabicToLatinMap.put('ي', "y");
-
+        arabicToLatinMap.put('و', "w"); // or "uu" or "aw"
+        arabicToLatinMap.put('ي', "y"); // or "ii"
+        arabicToLatinMap.put('ء', "'"); // apostrophe for hamza
+        // Short vowels
+        arabicToLatinMap.put('َ', "a"); // fatha
+        arabicToLatinMap.put('ُ', "u"); // damma
+        arabicToLatinMap.put('ِ', "i"); // kasra
+        
     }
     
     private static String removeDiacritics(String text) {
@@ -58,4 +63,14 @@ public class Transliteration {
 
         return transliteratedText.toString();
     }
+//    public static void main(String[] args) {
+//        // Example Arabic text input
+//        String arabicInput = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";  // Replace this with your input
+//
+//        // Perform transliteration
+//        String transliteratedOutput = transliterate(arabicInput);
+//
+//        // Print the result
+//        System.out.println("Transliterated Output: " + transliteratedOutput);
+//    }
 }
