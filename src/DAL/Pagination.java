@@ -7,7 +7,7 @@ import DTO.PageDTO;
 
 public class Pagination {
 	
-	private static int wordsPerPage = 100;
+	private static int wordsPerPage = 1000;
 
 	static public List<PageDTO> paginateText(String content) {
 		List<PageDTO> pages = new ArrayList<>();
