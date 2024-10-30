@@ -136,9 +136,10 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 		for (FileDTO file : files) {
 			found.addAll(this.searchWord(phrase, file.getId()));
 		}
-		for (SearchDTO sd : found) {
-			System.out.println(sd.getPrefixPostfix() + "\n");
-		}
+		// For Testing output
+//		for (SearchDTO sd : found) {
+//			System.out.println(sd.getPrefixPostfix() + "\n");
+//		}
 		return found;
 	}
 

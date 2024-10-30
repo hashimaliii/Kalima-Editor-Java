@@ -181,8 +181,71 @@ public class ViewGUIPO implements iViewGUIPO {
     }
     
     public void searchWord() {
-    	String word = JOptionPane.showInputDialog("Enter Word: ");
-    	List<SearchDTO> foundWords = bo.searchWord(word);
+        String word = JOptionPane.showInputDialog("Enter Word: ");
+        List<SearchDTO> foundWords = bo.searchWord(word);
+        
+        if (foundWords == null || foundWords.isEmpty()) {
+            showMessage("No results found for: " + word);
+        } else {
+            showSearchResults(foundWords);
+        }
+    }
+
+    private void showSearchResults(List<SearchDTO> searchResults) {
+        JFrame resultsFrame = new JFrame("Search Results");
+        resultsFrame.setSize(600, 400);
+        resultsFrame.setLocationRelativeTo(null);
+
+        int pageSize = 0;
+        int nameSize = 0;
+        
+        String[] columnNames = {"ID", "Name", "Page No", "Prefix/Postfix"}; // Include ID in column names
+        Object[][] rows = new Object[searchResults.size()][columnNames.length];
+        
+        for (int i = 0; i < searchResults.size(); i++) {
+            SearchDTO dto = searchResults.get(i);
+            rows[i][0] = dto.getid();
+            rows[i][1] = dto.getname();
+            if (nameSize < dto.getname().length()) {
+            	nameSize = dto.getname().length();
+            }
+            rows[i][2] = dto.getPageNo();
+            if (pageSize < (dto.getPageNo() + "").length()) {
+            	pageSize = (dto.getPageNo() + "").length();
+            }
+            rows[i][3] = dto.getPrefixPostfix();
+        }
+        
+        JTable resultsTable = new JTable(rows, columnNames) {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        if (pageSize < 60) {
+        	pageSize = 60;
+        }
+        if (nameSize < 100) {
+        	nameSize = 100;
+        }
+
+        resultsTable.getColumnModel().getColumn(0).setMinWidth(0);
+        resultsTable.getColumnModel().getColumn(0).setMaxWidth(0);
+        resultsTable.getColumnModel().getColumn(0).setPreferredWidth(0);
+
+        resultsTable.getColumnModel().getColumn(1).setPreferredWidth(nameSize);
+        resultsTable.getColumnModel().getColumn(1).setMaxWidth(nameSize * 2);
+        resultsTable.getColumnModel().getColumn(2).setPreferredWidth(pageSize);
+        resultsTable.getColumnModel().getColumn(2).setMaxWidth(pageSize * 2);
+        resultsTable.getColumnModel().getColumn(3).setPreferredWidth(200);
+
+        JScrollPane scrollPane = new JScrollPane(resultsTable);
+        resultsFrame.add(scrollPane);
+        
+        resultsFrame.setVisible(true);
     }
 
     public void deleteFile() {
