@@ -2,11 +2,11 @@ package DTO;
 
 public class PageDTO {
 
-	int id; // Table ID / Primary Key
-	int file_id; // File ID / Foreign Key
-	int page_number; // page number of file
-	String content; // Content of File
-	TransliteratedPageDTO tPage; // Transliteration of this page
+	private int id; // Table ID / Primary Key
+	private int file_id; // File ID / Foreign Key
+	private int page_number; // page number of file
+	private String content; // Content of File
+	private TransliteratedPageDTO tPage; // Transliteration of this page
 	
 	public PageDTO(int id, int file_id, int page_number, String content, TransliteratedPageDTO tPage) {
 		

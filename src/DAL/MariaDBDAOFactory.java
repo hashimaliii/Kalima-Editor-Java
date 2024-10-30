@@ -2,7 +2,7 @@ package DAL;
 
 public class MariaDBDAOFactory extends AbstractDAOFactory {
 
-	public iMariaDBDAO createMariaDBDAO() {
+	public iDAO createDAO() {
 		return new MariaDBDAO();
 	}
 }
