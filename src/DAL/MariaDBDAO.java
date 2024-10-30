@@ -3,14 +3,11 @@ package DAL;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
@@ -19,9 +16,9 @@ import DTO.FileDTO;
 import DTO.PageDTO;
 import DTO.TransliteratedPageDTO;
 
-public class MariaDBDAO implements iMariaDBDAO {
+public class MariaDBDAO implements iDAO {
 
-	String URL = "jdbc:mariadb://localhost:3306/kalimaeditor";
+	String URL = "jdbc:mariadb://localhost:3306/";
 	String USERNAME = "";
 	String PASSWORD = "";
 
@@ -32,6 +29,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 			Properties prop = new Properties();
 			prop.load(propsInput);
 
+			URL += prop.getProperty("DATABASE.NAME");
 			USERNAME = prop.getProperty("DATABASE.USERNAME");
 			PASSWORD = prop.getProperty("DATABASE.PASSWORD");
 		} catch (FileNotFoundException e) {
@@ -42,7 +40,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 	}
 
 	@Override
-	public boolean createFileIntoMariaDB(String nameOfFile, String content) {
+	public boolean createFile(String nameOfFile, String content) {
 
 		String hash;
 		List<PageDTO> pages = new ArrayList<>();
@@ -58,7 +56,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 				hash = TextHashCalculator.calculateHash(content);
 			}
 
-			List<FileDTO> files = getFilesFromMariaDB();
+			List<FileDTO> files = getFiles();
 
 			for (FileDTO file : files) {
 				if (file.getHash().contentEquals(hash)) {
@@ -163,7 +161,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 	}
 
 	@Override
-	public boolean updateFilePageIntoMariaDB(int file_id, int page_number, String nameOfFile, String content) {
+	public boolean updateFilePage(int file_id, int page_number, String nameOfFile, String content) {
 
 		String query = "";
 		PreparedStatement stmt = null;
@@ -246,7 +244,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 	}
 
 	@Override
-	public boolean deleteFileFromMariaDB(int id) {
+	public boolean deleteFile(int id) {
 
 		String query = "DELETE FROM files WHERE id = ?";
 		PreparedStatement stmt = null;
@@ -271,7 +269,6 @@ public class MariaDBDAO implements iMariaDBDAO {
 			try {
 				conn.close();
 			} catch (SQLException e1) {
-				// TODO Auto-generated catch block
 				e1.printStackTrace();
 			}
 			return false;
@@ -279,7 +276,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 	}
 
 	@Override
-	public List<FileDTO> getFilesFromMariaDB() {
+	public List<FileDTO> getFiles() {
 
 		Connection conn = null;
 		try {
@@ -310,8 +307,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 					int page_id = rsPages.getInt("id");
 					int page_number = rsPages.getInt("page_number");
 					String content = rsPages.getString("content");
-					TransliteratedPageDTO tPage = null;
-					
+
 					query = "SELECT * FROM transliterated_pages WHERE page_id = ?";
 					stmt = conn.prepareStatement(query);
 					stmt.setInt(1, page_id); // File id
@@ -345,10 +341,10 @@ public class MariaDBDAO implements iMariaDBDAO {
 	}
 
 	@Override
-	public FileDTO getFileFromMariaDB(int inpID) {
+	public FileDTO getFile(int inpID) {
 
 		try {
-			List<FileDTO> files = this.getFilesFromMariaDB();
+			List<FileDTO> files = this.getFiles();
 			
 			for (int i = 0; i < files.size(); i++) {
 				if (files.get(i).getId() == inpID) {
@@ -362,7 +358,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 	}
 
 	@Override
-	public boolean importFilesIntoMariaDB() {
+	public boolean importFiles() {
 
 		List<FileDTO> files = BrowseFiles.browseFiles();
 
@@ -371,7 +367,7 @@ public class MariaDBDAO implements iMariaDBDAO {
 			String nameOfFile = file.getName();
 			String content = file.getContent();
 			
-			boolean result = createFileIntoMariaDB(nameOfFile, content);
+			boolean result = createFile(nameOfFile, content);
 
 			if (result == false) {
 				return false;
