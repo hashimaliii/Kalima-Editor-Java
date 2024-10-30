@@ -3,25 +3,25 @@ package BLL;
 import java.util.ArrayList;
 import java.util.List;
 
-import DAL.iDAO;
+import DAL.iDAOFacade;
 import DTO.FileDTO;
 import DTO.PageDTO;
 import DTO.SearchDTO;
 
 public class KalimaEditorBO implements iKalimaEditorBO {
 
-	iDAO dao;
+	iDAOFacade dao;
 	private final int minSearchCharacter = 3;
 	private final int searchPrefixPostfixWordCount = 3;
 
-	public KalimaEditorBO(iDAO dao) {
+	public KalimaEditorBO(iDAOFacade dao) {
 		this.dao = dao;
 	}
 
 	@Override
 	public boolean createFile(String nameOfFile, String content) {
 		try {
-			return dao.createFileIntoMariaDB(nameOfFile, content);
+			return dao.createFile(nameOfFile, content);
 		} catch (Exception e) {
 //			System.out.println(e.getMessage());
 			return false;
@@ -31,7 +31,7 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	@Override
 	public boolean updateFile(int file_id, int page_number, String nameOfFile, String content) {
 		try {
-			return dao.updateFilePageIntoMariaDB(file_id, page_number, nameOfFile, content);
+			return dao.updateFilePage(file_id, page_number, nameOfFile, content);
 		} catch (Exception e) {
 //			System.out.println(e.getMessage());
 			return false;
@@ -41,7 +41,7 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	@Override
 	public boolean deleteFile(int id) {
 		try {
-			return dao.deleteFileFromMariaDB(id);
+			return dao.deleteFile(id);
 		} catch (Exception e) {
 //			System.out.println(e.getMessage());
 			return false;
@@ -50,17 +50,17 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 
 	@Override
 	public FileDTO getFile(int id) {
-		return dao.getFileFromMariaDB(id);
+		return dao.getFile(id);
 	}
 
 	@Override
 	public List<FileDTO> getFiles() {
-		return dao.getFilesFromMariaDB();
+		return dao.getFiles();
 	}
 
 	@Override
 	public boolean importFiles() {
-		return dao.importFilesIntoMariaDB();
+		return dao.importFiles();
 	}
 
 //  GPT
