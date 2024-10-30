@@ -40,5 +40,4 @@ public class DAO implements iDAO {
 	public boolean importFilesIntoMariaDB() {
 		return mariaDBDAO.importFilesIntoMariaDB();
 	}
-	
 }
