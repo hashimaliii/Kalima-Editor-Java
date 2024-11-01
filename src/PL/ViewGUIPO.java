@@ -1,14 +1,30 @@
 package PL;
 
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.List;
-import javax.swing.*;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 
 import BLL.iBO;
 import DTO.FileDTO;
+import DTO.SearchDTO;
 
 public class ViewGUIPO implements iViewGUIPO {
     private iBO bo;
@@ -21,7 +37,7 @@ public class ViewGUIPO implements iViewGUIPO {
     private JPanel mainPanel;
     private JTextArea fileTextArea,transTextArea, title;
     private JLabel label;
-    private JButton createFileButton, importFileButton, saveFileButton, deleteFileButton, openListFileButton, transliterateFileButton, nextButton, prevButton;
+    private JButton createFileButton, importFileButton, saveFileButton, deleteFileButton, openListFileButton, transliterateFileButton, nextButton, prevButton, searchWordButton;
 
     private String name;
     private int id;
@@ -40,7 +56,7 @@ public class ViewGUIPO implements iViewGUIPO {
         });
     }
 
-    private void initializeComponents() {
+    public void initializeComponents() {
     	mainFrame = new JFrame("Kalima Editor");
     	fileFrame = new JFrame("File");
     	transFrame = new JFrame("Transliteration");
@@ -60,6 +76,7 @@ public class ViewGUIPO implements iViewGUIPO {
         transliterateFileButton = new JButton("Transliterate");
         nextButton = new JButton("Next");
         prevButton = new JButton("Previous");
+        searchWordButton = new JButton("Search Word");
 
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(800, 600);
@@ -74,7 +91,7 @@ public class ViewGUIPO implements iViewGUIPO {
         transFrame.setLocationRelativeTo(null);
     }
 
-    private void setupUI() {
+    public void setupUI() {
         mainFrame.setLayout(new BorderLayout());
         mainFrame.add(mainPanel, BorderLayout.NORTH);
         
@@ -118,9 +135,10 @@ public class ViewGUIPO implements iViewGUIPO {
         gbc.gridx = 0; gbc.gridy = 0; mainPanel.add(createFileButton, gbc);
         gbc.gridx = 1; mainPanel.add(importFileButton, gbc);
         gbc.gridx = 2; mainPanel.add(openListFileButton, gbc);
+        gbc.gridx = 3; mainPanel.add(searchWordButton, gbc);
     }
 
-    private void addActionListeners() {
+    public void addActionListeners() {
         createFileButton.addActionListener(e -> createFile());
         importFileButton.addActionListener(e -> importFile());
         saveFileButton.addActionListener(e -> saveFile());
@@ -129,9 +147,10 @@ public class ViewGUIPO implements iViewGUIPO {
         transliterateFileButton.addActionListener(e -> openTransliteration());
         nextButton.addActionListener(e -> viewNextPage());
         prevButton.addActionListener(e -> viewPrevPage());
+        searchWordButton.addActionListener(e -> this.searchWord());
     }
 
-	private void createFile() {
+    public void createFile() {
         String nameOfFile = JOptionPane.showInputDialog("Enter File Name: ");
         String content = JOptionPane.showInputDialog("Enter File Content: ");
         if (nameOfFile != null && content != null) {
@@ -144,7 +163,7 @@ public class ViewGUIPO implements iViewGUIPO {
         }
     }
 
-    private void importFile() {
+    public void importFile() {
         boolean result = bo.importFiles();
         if(result)
         {
@@ -153,22 +172,90 @@ public class ViewGUIPO implements iViewGUIPO {
         showMessage(result ? "Files imported successfully!" : "File import failed.");
     }
 
-    private void saveFile() {
+    public void saveFile() {
         int file_id = id;
         int page_number = 1;
         name = title.getText();
         boolean result = bo.updateFile(file_id, page_number, name, fileTextArea.getText());
         showMessage(result ? "File saved successfully!" : "File save failed.");
     }
+    
+    public void searchWord() {
+        String word = JOptionPane.showInputDialog("Enter Word: ");
+        List<SearchDTO> foundWords = bo.searchWord(word);
+        
+        if (foundWords == null || foundWords.isEmpty()) {
+            showMessage("No results found for: " + word);
+        } else {
+            showSearchResults(foundWords);
+        }
+    }
 
-    private void deleteFile() {
+    private void showSearchResults(List<SearchDTO> searchResults) {
+        JFrame resultsFrame = new JFrame("Search Results");
+        resultsFrame.setSize(600, 400);
+        resultsFrame.setLocationRelativeTo(null);
+
+        int pageSize = 0;
+        int nameSize = 0;
+        
+        String[] columnNames = {"ID", "Name", "Page No", "Prefix/Postfix"}; // Include ID in column names
+        Object[][] rows = new Object[searchResults.size()][columnNames.length];
+        
+        for (int i = 0; i < searchResults.size(); i++) {
+            SearchDTO dto = searchResults.get(i);
+            rows[i][0] = dto.getid();
+            rows[i][1] = dto.getname();
+            if (nameSize < dto.getname().length()) {
+            	nameSize = dto.getname().length();
+            }
+            rows[i][2] = dto.getPageNo();
+            if (pageSize < (dto.getPageNo() + "").length()) {
+            	pageSize = (dto.getPageNo() + "").length();
+            }
+            rows[i][3] = dto.getPrefixPostfix();
+        }
+        
+        JTable resultsTable = new JTable(rows, columnNames) {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        if (pageSize < 60) {
+        	pageSize = 60;
+        }
+        if (nameSize < 100) {
+        	nameSize = 100;
+        }
+
+        resultsTable.getColumnModel().getColumn(0).setMinWidth(0);
+        resultsTable.getColumnModel().getColumn(0).setMaxWidth(0);
+        resultsTable.getColumnModel().getColumn(0).setPreferredWidth(0);
+
+        resultsTable.getColumnModel().getColumn(1).setPreferredWidth(nameSize);
+        resultsTable.getColumnModel().getColumn(1).setMaxWidth(nameSize * 2);
+        resultsTable.getColumnModel().getColumn(2).setPreferredWidth(pageSize);
+        resultsTable.getColumnModel().getColumn(2).setMaxWidth(pageSize * 2);
+        resultsTable.getColumnModel().getColumn(3).setPreferredWidth(200);
+
+        JScrollPane scrollPane = new JScrollPane(resultsTable);
+        resultsFrame.add(scrollPane);
+        
+        resultsFrame.setVisible(true);
+    }
+
+    public void deleteFile() {
         boolean result = bo.deleteFile(id);
         openFileList();
         fileFrame.dispose();
         showMessage(result ? "File deleted successfully!" : "File deletion failed.");
     }
 
-    private void openFileList() {
+    public void openFileList() {
         List<FileDTO> files = bo.getFiles();
         if (files == null || files.isEmpty()) {
             showMessage("Files not found");
@@ -243,7 +330,7 @@ public class ViewGUIPO implements iViewGUIPO {
     }
 
 
-    private void viewNextPage() {
+    public void viewNextPage() {
 		if(index + 1< file.getPages().size()){
 			index++;
 			fileTextArea.setText(file.getPages().get(index).getContent());
@@ -253,7 +340,7 @@ public class ViewGUIPO implements iViewGUIPO {
 		}
 	}
 
-	private void viewPrevPage() {
+    public void viewPrevPage() {
 		if(index - 1 >= 0 && index - 1< file.getPages().size()){
 			index--;
 			fileTextArea.setText(file.getPages().get(index).getContent());
@@ -263,7 +350,7 @@ public class ViewGUIPO implements iViewGUIPO {
 		}
 	}
 
-    private void showMessage(String message) {
+	public void showMessage(String message) {
         JOptionPane.showMessageDialog(mainFrame, message);
     }
 }

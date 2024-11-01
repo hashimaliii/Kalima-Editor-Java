@@ -1,5 +1,5 @@
 package DAL;
 
 public interface iDAOFactory {
-	iMariaDBDAO createMariaDBDAO();
+	iDAO createDAO();
 }

@@ -3,6 +3,7 @@ package BLL;
 import java.util.List;
 
 import DTO.FileDTO;
+import DTO.SearchDTO;
 
 public class BO implements iBO {
 	
@@ -40,5 +41,15 @@ public class BO implements iBO {
 	@Override
 	public FileDTO getFile(int id) {
 		return kalimaEditorBO.getFile(id);
+	}
+
+	@Override
+	public List<SearchDTO> searchWord(String word) {
+		return this.kalimaEditorBO.searchWord(word);
+	}
+
+	@Override
+	public List<SearchDTO> searchWord(String word, int id) {
+		return this.kalimaEditorBO.searchWord(word, id);
 	}
 }
