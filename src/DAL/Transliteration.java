@@ -8,7 +8,7 @@ public class Transliteration {
     private static final Map<Character, String> arabicToLatinMap = new HashMap<>();
 
     static {
-
+        // Base consonants and vowels
         arabicToLatinMap.put('ا', "aa"); // "a" as in dad
         arabicToLatinMap.put('ب', "b");
         arabicToLatinMap.put('ت', "t");
@@ -17,32 +17,39 @@ public class Transliteration {
         arabicToLatinMap.put('ح', "H"); // aspirated h
         arabicToLatinMap.put('خ', "kh");
         arabicToLatinMap.put('د', "d");
-        arabicToLatinMap.put('ذ', "dh"); // as in "this"
+        arabicToLatinMap.put('ذ', "dh"); // "th" as in "this"
         arabicToLatinMap.put('ر', "r");
         arabicToLatinMap.put('ز', "z");
         arabicToLatinMap.put('س', "s");
         arabicToLatinMap.put('ش', "sh");
-        arabicToLatinMap.put('ص', "S"); // "S" but darkens the "a"
-        arabicToLatinMap.put('ض', "D"); // "D" but darkens the "a"
-        arabicToLatinMap.put('ط', "T"); // "T" but darkens the "a"
-        arabicToLatinMap.put('ظ', "DH"); // "DH" darkens the "a"
+        arabicToLatinMap.put('ص', "S"); // "S" darkens the "a" sound
+        arabicToLatinMap.put('ض', "D"); // "D" darkens the "a" sound
+        arabicToLatinMap.put('ط', "T"); // "T" darkens the "a" sound
+        arabicToLatinMap.put('ظ', "DH"); // "DH" darkens the "a" sound
         arabicToLatinMap.put('ع', "a");
-        arabicToLatinMap.put('غ', "gh"); // no equivalent
+        arabicToLatinMap.put('غ', "gh");
         arabicToLatinMap.put('ف', "f");
-        arabicToLatinMap.put('ق', "q"); // no equivalent
+        arabicToLatinMap.put('ق', "q");
         arabicToLatinMap.put('ك', "k");
         arabicToLatinMap.put('ل', "l");
         arabicToLatinMap.put('م', "m");
         arabicToLatinMap.put('ن', "n");
         arabicToLatinMap.put('ه', "h");
-        arabicToLatinMap.put('و', "w"); // or "uu" or "aw"
-        arabicToLatinMap.put('ي', "y"); // or "ii"
+        arabicToLatinMap.put('و', "w"); // or "uu" or "aw" based on context
+        arabicToLatinMap.put('ي', "y"); // or "ii" based on context
         arabicToLatinMap.put('ء', "'"); // apostrophe for hamza
-        // Short vowels
-        arabicToLatinMap.put('َ', "a"); // fatha
-        arabicToLatinMap.put('ُ', "u"); // damma
-        arabicToLatinMap.put('ِ', "i"); // kasra
-        
+
+        // Short vowels and harakats
+        arabicToLatinMap.put('َ', "a");   // Fatha
+        arabicToLatinMap.put('ُ', "u");   // Damma
+        arabicToLatinMap.put('ِ', "i");   // Kasra
+        arabicToLatinMap.put('ً', "an");  // Tanween Fath (double Fatha)
+        arabicToLatinMap.put('ٌ', "un");  // Tanween Damm (double Damma)
+        arabicToLatinMap.put('ٍ', "in");  // Tanween Kasr (double Kasra)
+        arabicToLatinMap.put('ْ', "");    // Sukun (no vowel)
+        arabicToLatinMap.put('ّ', "");    // Shadda (will be handled separately in code)
+
+        arabicToLatinMap.put('ٰ', "aa");  // Superscript Alef
     }
     
     private static String removeDiacritics(String text) {
@@ -52,25 +59,27 @@ public class Transliteration {
     }
 
     public static String transliterate(String arabicText) {
-
-        arabicText = removeDiacritics(arabicText);
         StringBuilder transliteratedText = new StringBuilder();
 
-        for (char ch : arabicText.toCharArray()) {
-            String latinEquivalent = arabicToLatinMap.getOrDefault(ch, String.valueOf(ch));
-            transliteratedText.append(latinEquivalent);
+        for (int i = 0; i < arabicText.length(); i++) {
+            char currChar = arabicText.charAt(i);
+            String latinEquivalent = arabicToLatinMap.getOrDefault(currChar, String.valueOf(currChar));
+
+            // Handle Shadda by doubling the previous character if it's a letter
+            if (currChar == 'ّ' && i > 0) {
+                char prevChar = arabicText.charAt(i - 1);
+                transliteratedText.append(arabicToLatinMap.getOrDefault(prevChar, String.valueOf(prevChar)));  // Double the previous letter
+            } else {
+                transliteratedText.append(latinEquivalent);
+            }
         }
 
         return transliteratedText.toString();
     }
+
 //    public static void main(String[] args) {
-//        // Example Arabic text input
-//        String arabicInput = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";  // Replace this with your input
 //
-//        // Perform transliteration
-//        String transliteratedOutput = transliterate(arabicInput);
-//
-//        // Print the result
-//        System.out.println("Transliterated Output: " + transliteratedOutput);
+//        String arabicInput = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+//        System.out.println("Transliterated Output: " + transliterate(arabicInput));
 //    }
 }
