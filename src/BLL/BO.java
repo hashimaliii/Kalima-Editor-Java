@@ -52,4 +52,19 @@ public class BO implements iBO {
 	public List<SearchDTO> searchWord(String word, int id) {
 		return this.kalimaEditorBO.searchWord(word, id);
 	}
+
+	@Override
+	public List<String> extractLemmas(String text) {
+		return this.kalimaEditorBO.extractLemmas(text);
+	}
+
+	@Override
+	public List<String> extractPOSTags(String text) {
+		return this.kalimaEditorBO.extractPOSTags(text);
+	}
+
+	@Override
+	public List<String> extractRoots(String text) {
+		return this.kalimaEditorBO.extractRoots(text);
+	}
 }

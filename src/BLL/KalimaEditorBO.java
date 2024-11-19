@@ -160,4 +160,19 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 		}
 		return line;
 	}
+
+	@Override
+	public List<String> extractLemmas(String text) {
+		return Lemmatization.extractLemmas(text);
+	}
+
+	@Override
+	public List<String> extractPOSTags(String text) {
+		return POSTagging.extractPOSTags(text);
+	}
+
+	@Override
+	public List<String> extractRoots(String text) {
+		return Root.extractRoots(text);
+	}
 }
