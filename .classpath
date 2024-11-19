@@ -7,5 +7,10 @@
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="lib" path="resources/mariadb-java-client-3.5.0.jar"/>
+	<classpathentry kind="lib" path="resources/ADAT-Lemmatization.v1.20180101.jar"/>
+	<classpathentry kind="lib" path="resources/ADAT-Racineur.v1.20180101.jar"/>
+	<classpathentry kind="lib" path="resources/AlKhalilDiacritizer.jar"/>
+	<classpathentry kind="lib" path="resources/AlKhalilMorphoSys2.jar"/>
+	<classpathentry kind="lib" path="resources/Pos_tagger.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
