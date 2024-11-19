@@ -15,4 +15,7 @@ public interface iKalimaEditorBO {
 	public List<SearchDTO> searchWord(String word, int id);
 	public List<FileDTO> getFiles();
 	public FileDTO getFile(int id);
+	public List<String> extractLemmas(String text);
+	public List<String> extractPOSTags(String text);
+	public List<String> extractRoots(String text);
 }
