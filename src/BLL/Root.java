@@ -1,6 +1,6 @@
 package BLL;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import net.oujda_nlp_team.AlKhalil2Analyzer;
@@ -8,8 +8,8 @@ import net.oujda_nlp_team.AlKhalil2Analyzer;
 public class Root {
 
     // Extracts the root for each word in the given text
-    public static List<String> extractRoots(String text) {
-        List<String> roots = new ArrayList<>();
+    public static HashMap<String, String> extractRoots(String text) {
+        HashMap<String, String> roots = new HashMap<>();
         String[] words = text.split("\\s+"); // Split text into words
 
         try {
@@ -22,9 +22,9 @@ public class Root {
                     String root = analyzer.processToken(word).getAllRootString();
 
                     if (root != null && !root.isEmpty()) {
-                        roots.add("Word: " + word + ", Root: " + root);
+                        roots.put(word, root);
                     } else {
-                        roots.add("Word: " + word + ", Root: Not found");
+                        roots.put(word, "NA");
                     }
                 }
             } else {
@@ -40,8 +40,7 @@ public class Root {
         String inputText = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 
         // Extract and display roots.
-        List<String> roots = Root.extractRoots(inputText);
-        System.out.println("Roots:");
-        roots.forEach(System.out::println);
+        HashMap<String, String> roots = Root.extractRoots(inputText);
+        System.out.println("Roots: \n" + roots.toString());
     }
 }

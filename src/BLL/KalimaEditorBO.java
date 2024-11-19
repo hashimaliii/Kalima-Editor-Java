@@ -1,6 +1,7 @@
 package BLL;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import DAL.iDAOFacade;
@@ -162,17 +163,17 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	}
 
 	@Override
-	public List<String> extractLemmas(String text) {
+	public HashMap<String, String> extractLemmas(String text) {
 		return Lemmatization.extractLemmas(text);
 	}
 
 	@Override
-	public List<String> extractPOSTags(String text) {
+	public HashMap<String, List<String>> extractPOSTags(String text) {
 		return POSTagging.extractPOSTags(text);
 	}
 
 	@Override
-	public List<String> extractRoots(String text) {
+	public HashMap<String, String> extractRoots(String text) {
 		return Root.extractRoots(text);
 	}
 }
