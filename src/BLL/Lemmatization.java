@@ -1,7 +1,6 @@
 package BLL;
 
 import java.util.HashMap;
-import java.util.List;
 
 import net.oujda_nlp_team.AlKhalil2Analyzer;
 
