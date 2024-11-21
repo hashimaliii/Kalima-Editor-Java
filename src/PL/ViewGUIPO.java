@@ -9,7 +9,9 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map.Entry;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -32,14 +34,14 @@ public class ViewGUIPO implements iViewGUIPO {
     private FileDTO file;
     private int index = 0;
     private JScrollPane mainScrollPane = null, fileScrollPane = null, transScrollPane = null;
-    private JTable table;
-    private JFrame mainFrame, fileFrame, transFrame;
+    private JTable table, statsTable;
+    private JFrame mainFrame, fileFrame, transFrame, statsFrame, analyticsFrame;
     private JPanel mainPanel;
     private JTextArea fileTextArea,transTextArea, title;
     private JLabel label;
-    private JButton createFileButton, importFileButton, saveFileButton, deleteFileButton, openListFileButton, transliterateFileButton, nextButton, prevButton, searchWordButton;
+    private JButton createFileButton, importFileButton, saveFileButton, deleteFileButton, openListFileButton, transliterateFileButton, nextButton, prevButton, searchWordButton, extractLemmasButton, extractPOSTagsButton, extractRootsButton, stemTextButton, segmentTextButton;
 
-    private String name;
+    private String name, allDocContent;
     private int id;
 
     public ViewGUIPO(iBO bo) {
@@ -52,6 +54,8 @@ public class ViewGUIPO implements iViewGUIPO {
             @Override
             public void windowClosing(WindowEvent e) {
                 transFrame.dispose();
+                statsFrame.dispose();
+                analyticsFrame.dispose();
             }
         });
     }
@@ -60,6 +64,8 @@ public class ViewGUIPO implements iViewGUIPO {
     	mainFrame = new JFrame("Kalima Editor");
     	fileFrame = new JFrame("File");
     	transFrame = new JFrame("Transliteration");
+    	statsFrame = new JFrame("Statistical Measures");
+    	analyticsFrame = new JFrame("Analytical Measures");
     	mainPanel = new JPanel(new GridBagLayout());
     	fileTextArea = new JTextArea();
     	transTextArea = new JTextArea();
@@ -77,7 +83,18 @@ public class ViewGUIPO implements iViewGUIPO {
         nextButton = new JButton("Next");
         prevButton = new JButton("Previous");
         searchWordButton = new JButton("Search Word");
-
+        extractLemmasButton = new JButton("Extract Lemmas");
+        extractPOSTagsButton = new JButton("Extract POS Tags");
+        extractRootsButton = new JButton("Extract Roots");
+        stemTextButton = new JButton("Stem Text");
+        segmentTextButton = new JButton("Segment Text");
+        
+        extractLemmasButton.setVisible(false);
+        extractPOSTagsButton.setVisible(false);
+        extractRootsButton.setVisible(false);
+        stemTextButton.setVisible(false);
+        segmentTextButton.setVisible(false);
+        
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(800, 600);
         mainFrame.setLocationRelativeTo(null);
@@ -89,6 +106,14 @@ public class ViewGUIPO implements iViewGUIPO {
         transFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         transFrame.setSize(800, 600);
         transFrame.setLocationRelativeTo(null);
+        
+        analyticsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        analyticsFrame.setSize(800, 600);
+        analyticsFrame.setLocationRelativeTo(null);
+        
+        statsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        statsFrame.setSize(800, 600);
+        statsFrame.setLocationRelativeTo(null);
     }
 
     public void setupUI() {
@@ -136,6 +161,11 @@ public class ViewGUIPO implements iViewGUIPO {
         gbc.gridx = 1; mainPanel.add(importFileButton, gbc);
         gbc.gridx = 2; mainPanel.add(openListFileButton, gbc);
         gbc.gridx = 3; mainPanel.add(searchWordButton, gbc);
+        gbc.gridx = 4; mainPanel.add(extractLemmasButton, gbc);
+        gbc.gridx = 5; mainPanel.add(extractPOSTagsButton, gbc);
+        gbc.gridx = 6; mainPanel.add(extractRootsButton, gbc);
+        gbc.gridx = 7; mainPanel.add(stemTextButton, gbc);
+        gbc.gridx = 8; mainPanel.add(segmentTextButton, gbc);
     }
 
     public void addActionListeners() {
@@ -148,6 +178,11 @@ public class ViewGUIPO implements iViewGUIPO {
         nextButton.addActionListener(e -> viewNextPage());
         prevButton.addActionListener(e -> viewPrevPage());
         searchWordButton.addActionListener(e -> this.searchWord());
+        extractLemmasButton.addActionListener(e -> {extractLemmas();});
+        extractPOSTagsButton.addActionListener(e ->{extractPOSTags();});
+        extractRootsButton.addActionListener(e -> {extractRoots();});
+        stemTextButton.addActionListener(e -> {stemText();});
+        segmentTextButton.addActionListener(e -> {segmentText();});
     }
 
     public void createFile() {
@@ -174,10 +209,10 @@ public class ViewGUIPO implements iViewGUIPO {
 
     public void saveFile() {
         int file_id = id;
-        int page_number = 1;
-        name = title.getText();
+        int page_number = index + 1;
         boolean result = bo.updateFile(file_id, page_number, name, fileTextArea.getText());
-        showMessage(result ? "File saved successfully!" : "File save failed.");
+        showMessage(result ? "File "+ name + " saved successfully!" : "File save failed.");
+        openFileList();
     }
     
     public void searchWord() {
@@ -253,6 +288,7 @@ public class ViewGUIPO implements iViewGUIPO {
         openFileList();
         fileFrame.dispose();
         showMessage(result ? "File deleted successfully!" : "File deletion failed.");
+        openFileList();
     }
 
     public void openFileList() {
@@ -290,12 +326,12 @@ public class ViewGUIPO implements iViewGUIPO {
         table.getColumnModel().getColumn(0).setPreferredWidth(0);
         table.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 1) {
+                if (e.getClickCount() == 2) {
                     JTable target = (JTable) e.getSource();
                     int row = target.getSelectedRow();                    
                     String st_id = target.getModel().getValueAt(row, 0).toString();
                     id = Integer.parseInt(st_id);
-                    name = target.getValueAt(row, 0).toString();
+                    name = target.getValueAt(row, 1).toString();
                     
 			        file = bo.getFile(id);
 			        if(file != null) {
@@ -304,6 +340,26 @@ public class ViewGUIPO implements iViewGUIPO {
 			        	labelText = "Page: " + ++index + " out of " + file.getPages().size();
 			        	index--;
 			        	label.setText(labelText);
+					}
+					else {
+					}
+                }
+                else if(e.getClickCount() == 1) {
+
+                    JTable target = (JTable) e.getSource();
+                    int row = target.getSelectedRow();                    
+                    String st_id = target.getModel().getValueAt(row, 0).toString();
+                    id = Integer.parseInt(st_id);
+                    name = target.getValueAt(row, 0).toString();
+                    
+			        file = bo.getFile(id);
+			        if(file != null) {
+			        	//statsFrame.setVisible(true);
+			        	allDocContent = "";
+			        	for(int i = 0; i < file.getPages().size(); ++i) {
+				        	allDocContent += file.getPages().get(i).getContent();
+			        	}
+			        	System.out.println(allDocContent);
 					}
 					else {
 					}
@@ -321,6 +377,13 @@ public class ViewGUIPO implements iViewGUIPO {
         mainFrame.add(mainScrollPane, BorderLayout.CENTER);
         mainFrame.revalidate();
         mainFrame.repaint();
+        
+
+        extractLemmasButton.setVisible(true);
+        extractPOSTagsButton.setVisible(true);
+        extractRootsButton.setVisible(true);
+        stemTextButton.setVisible(true);
+        segmentTextButton.setVisible(true);
     }
     
     
@@ -350,6 +413,94 @@ public class ViewGUIPO implements iViewGUIPO {
 		}
 	}
 
+    public void extractLemmas() {
+    	if(allDocContent == null) {
+    		showMessage("Please select a file first.");
+    		return;
+    	}
+    	 HashMap<String, String> lemmas = bo.extractLemmas(allDocContent);
+    	 showStats(lemmas, false);
+    }
+
+    public void extractPOSTags() {
+    	if(allDocContent == null) {
+    		showMessage("Please select a file first.");
+    		return;
+    	}
+    	HashMap<String, List<String>> postTags = bo.extractPOSTags(allDocContent);
+    	HashMap<String, String> postTags2 = new HashMap<>();
+    	for (HashMap.Entry<String, List<String>> entry : postTags.entrySet()) {
+    	    String word = entry.getKey();  
+    	    List<String> tags = entry.getValue();
+    	    String tag = tags.toString();
+    	    postTags2.put(word, tag);
+    	}
+   	 	showStats(postTags2, false);
+    }
+
+    public void extractRoots() {
+    	if(allDocContent == null) {
+    		showMessage("Please select a file first.");
+    		return;
+    	}
+    	HashMap<String, String> roots = bo.extractRoots(allDocContent);
+   	 	showStats(roots, false);
+    }
+
+    public void stemText() {
+    	if(allDocContent == null) {
+    		showMessage("Please select a file first.");
+    		return;
+    	}
+    	 HashMap<String, String> stems = bo.stemText(allDocContent);
+    	 showStats(stems, false);
+    }
+
+    public void segmentText() {
+    	if(allDocContent == null) {
+    		showMessage("Please select a file first.");
+    		return;
+    	}
+    	List<String> segments = bo.segmentText(allDocContent);
+    	HashMap<String, String> segments2 = new HashMap<>();
+    	for(int i = 0; i < segments.size(); ++i) {
+    		segments2.put(segments.get(i), "");
+    	}
+    	showStats(segments2, true);
+    }
+    
+    public void showStats(HashMap<String, String> statsMap, boolean boo) {
+        if (statsFrame.isVisible()) {
+            statsFrame.getContentPane().removeAll();
+        } else {
+            statsFrame.setSize(800, 600);
+            statsFrame.setLocationRelativeTo(null);
+        }
+        String[] columnNames = {"Statistic", "Value"};
+        Object[][] data = new Object[statsMap.size()][2];
+
+        int index = 0;
+        for (Entry<String, String> entry : statsMap.entrySet()) {
+            data[index][0] = entry.getKey();
+            data[index][1] = entry.getValue();
+            index++;
+        }
+
+        JTable statsTable = new JTable(data, columnNames);
+        statsTable.setFillsViewportHeight(true);
+        if (boo) {
+            statsTable.getColumnModel().getColumn(1).setMinWidth(0);
+            statsTable.getColumnModel().getColumn(1).setMaxWidth(0);
+            statsTable.getColumnModel().getColumn(1).setWidth(0);
+            statsTable.getColumnModel().getColumn(1).setPreferredWidth(0);
+        }
+        JScrollPane scrollPane = new JScrollPane(statsTable);
+        statsFrame.getContentPane().add(scrollPane, BorderLayout.CENTER);
+        statsFrame.revalidate();
+        statsFrame.repaint();
+        statsFrame.setVisible(true);
+    }
+    
 	public void showMessage(String message) {
         JOptionPane.showMessageDialog(mainFrame, message);
     }
