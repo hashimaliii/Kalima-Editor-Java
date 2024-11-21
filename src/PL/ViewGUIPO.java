@@ -28,6 +28,7 @@ import javax.swing.table.TableColumnModel;
 
 import BLL.iBO;
 import DTO.FileDTO;
+import DTO.PageDTO;
 import DTO.SearchDTO;
 
 public class ViewGUIPO implements iViewGUIPO {
@@ -132,6 +133,7 @@ public class ViewGUIPO implements iViewGUIPO {
         topButtonPanel.add(saveFileButton);
         topButtonPanel.add(deleteFileButton);
         topButtonPanel.add(transliterateFileButton);
+        topButtonPanel.add(tfIdfButton);
         
         fileTextArea = new JTextArea(10, 40);
         fileTextArea.setLineWrap(true);
@@ -173,7 +175,7 @@ public class ViewGUIPO implements iViewGUIPO {
         gbc.gridx = 7; mainPanel.add(stemTextButton, gbc);
         gbc.gridx = 8; mainPanel.add(segmentTextButton, gbc);
         gbc.gridx = 9; mainPanel.add(pkPklButton, gbc);
-        gbc.gridx = 10; mainPanel.add(tfIdfButton, gbc);
+        //gbc.gridx = 10; mainPanel.add(tfIdfButton, gbc);
     }
 
     public void addActionListeners() {
@@ -571,6 +573,17 @@ public class ViewGUIPO implements iViewGUIPO {
             showMessage("Please select a file first.");
             return;
         }
+        String word = JOptionPane.showInputDialog("Enter Word: ");
+        List<String> pageContent = new ArrayList<>();
+        for(FileDTO file: bo.getFiles()) {
+        	String data = "";
+        	for(PageDTO page: file.getPages()) {
+        		data += page.getContent();
+        	}
+        	pageContent.add(data);
+        }
+        
+        showMessage("Word: " + word + " TF/IDF value: " + bo.tfIdf(allDocContent, pageContent, word));
     }
     
 	public void showMessage(String message) {
