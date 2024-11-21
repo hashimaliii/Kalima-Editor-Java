@@ -26,10 +26,12 @@ public class POSTagging {
                     List<String> wordTags = new ArrayList<>();
                     if (results != null && !results.isEmpty()) {
                         // Extract POS tags and add them to the list
-                        String[] tags = results.get(0).getPartOfSpeech().split("\\|");
-                        for (String tag : tags) {
-                        	wordTags.add(tag);
-                        }
+                    	for (Result result : results) {
+                    	    String[] tags = result.getPartOfSpeech().split("\\|");
+                    	    for (String tag : tags) {
+                    	        wordTags.add(tag);
+                    	    }
+                    	}
 
                         posTags.put(word, wordTags);
                     } else {
