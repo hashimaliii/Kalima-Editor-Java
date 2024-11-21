@@ -19,4 +19,6 @@ public interface iKalimaEditorBO {
 	public HashMap<String, String> extractLemmas(String text);
 	public HashMap<String, List<String>> extractPOSTags(String text);
 	public HashMap<String, String> extractRoots(String text);
+	public HashMap<String, String> stemText(String text);
+	public List<String> segmentText(String text);
 }
