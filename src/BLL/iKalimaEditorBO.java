@@ -1,5 +1,6 @@
 package BLL;
 
+import java.util.HashMap;
 import java.util.List;
 
 import DTO.FileDTO;
@@ -15,4 +16,7 @@ public interface iKalimaEditorBO {
 	public List<SearchDTO> searchWord(String word, int id);
 	public List<FileDTO> getFiles();
 	public FileDTO getFile(int id);
+	public HashMap<String, String> extractLemmas(String text);
+	public HashMap<String, List<String>> extractPOSTags(String text);
+	public HashMap<String, String> extractRoots(String text);
 }

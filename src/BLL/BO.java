@@ -1,5 +1,6 @@
 package BLL;
 
+import java.util.HashMap;
 import java.util.List;
 
 import DTO.FileDTO;
@@ -51,5 +52,20 @@ public class BO implements iBO {
 	@Override
 	public List<SearchDTO> searchWord(String word, int id) {
 		return this.kalimaEditorBO.searchWord(word, id);
+	}
+
+	@Override
+	public HashMap<String, String> extractLemmas(String text) {
+		return this.kalimaEditorBO.extractLemmas(text);
+	}
+
+	@Override
+	public HashMap<String, List<String>> extractPOSTags(String text) {
+		return this.kalimaEditorBO.extractPOSTags(text);
+	}
+
+	@Override
+	public HashMap<String, String> extractRoots(String text) {
+		return this.kalimaEditorBO.extractRoots(text);
 	}
 }
