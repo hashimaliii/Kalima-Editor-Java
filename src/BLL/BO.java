@@ -2,8 +2,10 @@ package BLL;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import DTO.FileDTO;
+import DTO.PageDTO;
 import DTO.SearchDTO;
 
 public class BO implements iBO {
@@ -67,5 +69,30 @@ public class BO implements iBO {
 	@Override
 	public HashMap<String, String> extractRoots(String text) {
 		return this.kalimaEditorBO.extractRoots(text);
+	}
+
+	@Override
+	public HashMap<String, String> stemText(String text) {
+		return Stemming.stemWords(text);
+	}
+
+	@Override
+	public List<String> segmentText(String text) {
+		return Segmentation.segments(text);
+	}
+
+	@Override
+	public Map<String, Map<String, double[]>> getPairWiseFrequency(PageDTO page) {
+		return PMI_PKL.getPairWisePMIPKL(page);
+	}
+
+	@Override
+	public Map<String, Map<String, double[]>> getPairWiseFrequency(List<PageDTO> pages) {
+		return PMI_PKL.getPairWisePMIPKL(pages);
+	}
+
+	@Override
+	public double tfIdf(String content, List<String> allDocuments, String word) {
+		return TFIDF.tfIdf(content, allDocuments, word);
 	}
 }
