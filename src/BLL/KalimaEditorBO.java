@@ -176,4 +176,14 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	public HashMap<String, String> extractRoots(String text) {
 		return Root.extractRoots(text);
 	}
+
+	@Override
+	public HashMap<String, String> stemText(String text) {
+		return Stemming.stemWords(text);
+	}
+
+	@Override
+	public List<String> segmentText(String text) {
+		return Segmentation.segments(text);
+	}
 }

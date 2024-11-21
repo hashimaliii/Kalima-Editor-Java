@@ -23,7 +23,7 @@ public class Lemmatization {
                     if (lemma != null && !lemma.isEmpty()) {
                         lemmas.put(word, lemma);
                     } else {
-                    	lemmas.put(word, "NA");
+                    	lemmas.put(word, "N/A");
                     }
                 }
             } else {
