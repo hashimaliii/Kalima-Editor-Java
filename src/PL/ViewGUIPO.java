@@ -9,8 +9,10 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
 
 import javax.swing.JButton;
@@ -39,7 +41,7 @@ public class ViewGUIPO implements iViewGUIPO {
     private JPanel mainPanel;
     private JTextArea fileTextArea,transTextArea, title;
     private JLabel label;
-    private JButton createFileButton, importFileButton, saveFileButton, deleteFileButton, openListFileButton, transliterateFileButton, nextButton, prevButton, searchWordButton, extractLemmasButton, extractPOSTagsButton, extractRootsButton, stemTextButton, segmentTextButton;
+    private JButton createFileButton, importFileButton, saveFileButton, deleteFileButton, openListFileButton, transliterateFileButton, nextButton, prevButton, searchWordButton, extractLemmasButton, extractPOSTagsButton, extractRootsButton, stemTextButton, segmentTextButton, pkPklButton, tfIdfButton;
 
     private String name, allDocContent;
     private int id;
@@ -88,12 +90,16 @@ public class ViewGUIPO implements iViewGUIPO {
         extractRootsButton = new JButton("Extract Roots");
         stemTextButton = new JButton("Stem Text");
         segmentTextButton = new JButton("Segment Text");
+        pkPklButton = new JButton("PK-PKL");
+        tfIdfButton = new JButton("TF-IDF");
         
         extractLemmasButton.setVisible(false);
         extractPOSTagsButton.setVisible(false);
         extractRootsButton.setVisible(false);
         stemTextButton.setVisible(false);
         segmentTextButton.setVisible(false);
+        pkPklButton.setVisible(false);
+        tfIdfButton.setVisible(false);
         
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(800, 600);
@@ -166,6 +172,8 @@ public class ViewGUIPO implements iViewGUIPO {
         gbc.gridx = 6; mainPanel.add(extractRootsButton, gbc);
         gbc.gridx = 7; mainPanel.add(stemTextButton, gbc);
         gbc.gridx = 8; mainPanel.add(segmentTextButton, gbc);
+        gbc.gridx = 9; mainPanel.add(pkPklButton, gbc);
+        gbc.gridx = 10; mainPanel.add(tfIdfButton, gbc);
     }
 
     public void addActionListeners() {
@@ -183,6 +191,8 @@ public class ViewGUIPO implements iViewGUIPO {
         extractRootsButton.addActionListener(e -> {extractRoots();});
         stemTextButton.addActionListener(e -> {stemText();});
         segmentTextButton.addActionListener(e -> {segmentText();});
+        pkPklButton.addActionListener(e -> calculatePkPkl());
+        tfIdfButton.addActionListener(e -> calculateTfIdf());
     }
 
     public void createFile() {
@@ -384,6 +394,8 @@ public class ViewGUIPO implements iViewGUIPO {
         extractRootsButton.setVisible(true);
         stemTextButton.setVisible(true);
         segmentTextButton.setVisible(true);
+        pkPklButton.setVisible(true);
+        tfIdfButton.setVisible(true);
     }
     
     
@@ -504,6 +516,61 @@ public class ViewGUIPO implements iViewGUIPO {
         statsFrame.revalidate();
         statsFrame.repaint();
         statsFrame.setVisible(true);
+    }
+    
+    public void calculatePkPkl() {
+        if (allDocContent == null) {
+            showMessage("Please select a file first.");
+            return;
+        }
+
+        // Get the pairwise frequency results
+        Map<String, Map<String, double[]>> pkPklResults = bo.getPairWiseFrequency(bo.getFile(id).getPages());
+
+        // Prepare the data for the JTable
+        List<Object[]> tableData = new ArrayList<>();
+
+        // Extract the data for the JTable
+        for (String outerKey : pkPklResults.keySet()) {
+            Map<String, double[]> innerMap = pkPklResults.get(outerKey);
+            for (String innerKey : innerMap.keySet()) {
+                double[] values = innerMap.get(innerKey);
+                if (values != null && values.length == 2) {
+                    tableData.add(new Object[]{
+                        outerKey,
+                        innerKey,
+                        values[0],
+                        values[1]
+                    });
+                } else {
+                    tableData.add(new Object[]{
+                        outerKey,
+                        innerKey,
+                        "N/A",
+                        "N/A"
+                    });
+                }
+            }
+        }
+        Object[][] data = new Object[tableData.size()][4];
+        data = tableData.toArray(data);
+        String[] columnNames = {"First Word", "Second Word", "PMI", "PKL"};
+        JTable pkPklTable = new JTable(data, columnNames);
+        pkPklTable.setFillsViewportHeight(true);
+        JScrollPane scrollPane = new JScrollPane(pkPklTable);
+        JFrame resultsFrame = new JFrame("PK-PKL Results");
+        resultsFrame.setSize(800, 600);
+        resultsFrame.setLocationRelativeTo(null);
+        resultsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        resultsFrame.add(scrollPane);
+        resultsFrame.setVisible(true);
+    }
+
+    public void calculateTfIdf() {
+        if (allDocContent == null) {
+            showMessage("Please select a file first.");
+            return;
+        }
     }
     
 	public void showMessage(String message) {
