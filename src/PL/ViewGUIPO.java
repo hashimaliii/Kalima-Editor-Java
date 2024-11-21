@@ -418,6 +418,7 @@ public class ViewGUIPO implements iViewGUIPO {
     		showMessage("Please select a file first.");
     		return;
     	}
+//    	allDocContent = bo.removeDiacritics(allDocContent);
     	 HashMap<String, String> lemmas = bo.extractLemmas(allDocContent);
     	 showStats(lemmas, false);
     }
@@ -427,6 +428,7 @@ public class ViewGUIPO implements iViewGUIPO {
     		showMessage("Please select a file first.");
     		return;
     	}
+//    	allDocContent = bo.removeDiacritics(allDocContent);
     	HashMap<String, List<String>> postTags = bo.extractPOSTags(allDocContent);
     	HashMap<String, String> postTags2 = new HashMap<>();
     	for (HashMap.Entry<String, List<String>> entry : postTags.entrySet()) {
@@ -443,6 +445,7 @@ public class ViewGUIPO implements iViewGUIPO {
     		showMessage("Please select a file first.");
     		return;
     	}
+//    	allDocContent = bo.removeDiacritics(allDocContent);
     	HashMap<String, String> roots = bo.extractRoots(allDocContent);
    	 	showStats(roots, false);
     }
@@ -452,6 +455,7 @@ public class ViewGUIPO implements iViewGUIPO {
     		showMessage("Please select a file first.");
     		return;
     	}
+//    	allDocContent = bo.removeDiacritics(allDocContent);
     	 HashMap<String, String> stems = bo.stemText(allDocContent);
     	 showStats(stems, false);
     }
@@ -461,6 +465,7 @@ public class ViewGUIPO implements iViewGUIPO {
     		showMessage("Please select a file first.");
     		return;
     	}
+//    	allDocContent = bo.removeDiacritics(allDocContent);
     	List<String> segments = bo.segmentText(allDocContent);
     	HashMap<String, String> segments2 = new HashMap<>();
     	for(int i = 0; i < segments.size(); ++i) {
