@@ -1,14 +1,14 @@
 package BLL;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import net.oujda_nlp_team.AlKhalil2Analyzer;
 
 public class Lemmatization {
 	// Extracts the lemma for each word in the given text
-    public static List<String> extractLemmas(String text) {
-        List<String> lemmas = new ArrayList<>();
+    public static HashMap<String, String> extractLemmas(String text) {
+        HashMap<String, String> lemmas = new HashMap<>();
         String[] words = text.split("\\s+"); // Split text into words
 
         try {
@@ -21,9 +21,9 @@ public class Lemmatization {
                     String lemma = analyzer.processToken(word).getAllLemmasString();
 
                     if (lemma != null && !lemma.isEmpty()) {
-                        lemmas.add("Word: " + word + ", Lemma: " + lemma);
+                        lemmas.put(word, lemma);
                     } else {
-                        lemmas.add("Word: " + word + ", Lemma: Not found");
+                    	lemmas.put(word, "N/A");
                     }
                 }
             } else {
@@ -39,8 +39,7 @@ public class Lemmatization {
         String inputText = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 
         // Extract and display lemmas.
-        List<String> lemmas = Lemmatization.extractLemmas(inputText);
-        System.out.println("Lemmas:");
-        lemmas.forEach(System.out::println);
+        HashMap<String, String> lemmas = Lemmatization.extractLemmas(inputText);
+        System.out.println("Lemmas: \n" + lemmas.toString());
     }
 }

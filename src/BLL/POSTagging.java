@@ -1,6 +1,7 @@
 package BLL;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import net.oujda_nlp_team.AlKhalil2Analyzer;
@@ -9,8 +10,8 @@ import net.oujda_nlp_team.entity.Result;
 public class POSTagging {
 
     // Extracts Part-of-Speech (POS) tags for each word in the given text
-    public static List<String> extractPOSTags(String text) {
-        List<String> posTags = new ArrayList<>();
+    public static HashMap<String, List<String>> extractPOSTags(String text) {
+        HashMap<String, List<String>> posTags = new HashMap<>();
         String[] words = text.split("\\s+"); // Split text into words
 
         try {
@@ -22,14 +23,17 @@ public class POSTagging {
                     // Get all possible analysis results for the word
                     List<Result> results = analyzer.processToken(word).getAllResults();
 
+                    List<String> wordTags = new ArrayList<>();
                     if (results != null && !results.isEmpty()) {
                         // Extract POS tags and add them to the list
                         String[] tags = results.get(0).getPartOfSpeech().split("\\|");
                         for (String tag : tags) {
-                            posTags.add("Word: " + word + ", POS Tag: " + tag);
+                        	wordTags.add(tag);
                         }
+
+                        posTags.put(word, wordTags);
                     } else {
-                        posTags.add("Word: " + word + ", POS Tag: None");
+                        posTags.put(word, wordTags);
                     }
                 }
             } else {
@@ -45,8 +49,7 @@ public class POSTagging {
         String inputText = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 
         // Extract and display POS tags.
-        List<String> posTags = POSTagging.extractPOSTags(inputText);
-        System.out.println("POS Tags:");
-        posTags.forEach(System.out::println);
+        HashMap<String, List<String>> posTags = POSTagging.extractPOSTags(inputText);
+        System.out.println("POS Tags: \n" + posTags.toString());
     }
 }
