@@ -6,11 +6,11 @@ import DAL.Transliteration;
 
 public class TFIDF {
 
-    private String normalizeText(String text) {
+    public static String normalizeText(String text) {
         return Transliteration.removeDiacritics(text);
     }
 
-    public double termFrequency(String content, String word) {
+    public static double termFrequency(String content, String word) {
         content = normalizeText(content);
         word = normalizeText(word);
         String[] allWords = content.split("\\W+");
@@ -23,7 +23,7 @@ public class TFIDF {
         return ((double) count) / allWords.length;
     }
 
-    public double inverseDocumentFrequency(List<String> allDocuments, String word) {
+    public static double inverseDocumentFrequency(List<String> allDocuments, String word) {
         word = normalizeText(word);
         long count = 0;
         for (String doc : allDocuments) {
@@ -42,9 +42,9 @@ public class TFIDF {
         return Math.log((double) allDocuments.size() / (count));
     }
 
-    public double tfIdf(String content, List<String> allDocuments, String word) {
-        double tf = this.termFrequency(content, word);
-        double idf = this.inverseDocumentFrequency(allDocuments, word);
+    public static double tfIdf(String content, List<String> allDocuments, String word) {
+        double tf = termFrequency(content, word);
+        double idf = inverseDocumentFrequency(allDocuments, word);
         return tf * idf;
     }
 }
