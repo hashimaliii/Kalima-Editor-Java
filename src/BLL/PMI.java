@@ -19,7 +19,7 @@ public class PMI {
         word1 = TFIDF.normalizeText(word1);
         word2 = TFIDF.normalizeText(word2);
         long count = 0;
-        String[] allWords = content.split("\\W+");
+        String[] allWords = content.split("[ .]");
         for (int i = 0; i < allWords.length - 1; i++) {
             if (allWords[i].equalsIgnoreCase(word1) && allWords[i + 1].equalsIgnoreCase(word2)) {
                 count++;
@@ -41,7 +41,7 @@ public class PMI {
     public static Map<String, Map<String, Double>> getPairWiseFrequency(String content) {
         content = content.toLowerCase();
     	Map<String, Map<String, Double>> frequency = new HashMap<>();
-        String[] allWords = content.split("\\W+");
+        String[] allWords = content.split("[ .]");
         for (int i = 0; i < allWords.length - 1; i++) {
                 frequency.putIfAbsent(allWords[i], new HashMap<>());
                 frequency.get(allWords[i]).putIfAbsent(allWords[i+1], pointWiseMutualInformation(content, allWords[i], allWords[i+1]));
@@ -63,7 +63,13 @@ public class PMI {
     }
 
 //    public static void main(String[] args) {
-//        String content = "This is My Name. This Is Your Name. This Is Is This";
+//        String content = "في قرية صغيرة تقع بين التلال المتدحرجة، عاش قط فضولي ومغامر يُدعى لونا. على عكس القطط الأخرى التي تفضل النوم تحت أشعة الشمس، قضى لونا أيامه في استكشاف الزوايا المخفية للقرية وما وراءها."
+//        		+ "في صباح ضبابي، اكتشف لونا طريقًا لم يره من قبل. قاده الطريق عبر غابة كثيفة، حيث بالكاد تخترق أشعة الشمس الغطاء النباتي الكثيف. ارتعشت شوارب لونا من الإثارة وهو يتوغل أعمق. تعثر على شجرة بلوط قديمة، جذعها مزين بنقوش غريبة تبدو وكأنها تحكي قصة من زمن بعيد."
+//        		+ "مفتونًا، تسلق لونا الشجرة، ولدهشته، وجد مفتاحًا صغيرًا لامعًا محشورًا في اللحاء. أخذ المفتاح وواصل رحلته، وعقله مليء بالأسئلة. بينما كان يتجول، التقى ببومة حكيمة قديمة جاثمة على غصن."
+//        		+ "\"آه، لونا\"، هتفت البومة بهدوء، \"لقد وجدت مفتاح الحديقة المسحورة. اتبع الجدول إلى الفناء، وهناك ستجد بوابة مخفية. استخدم المفتاح بحكمة.\""
+//        		+ "شكر لونا البومة وسارع نحو الجدول. تبعه حتى وصل إلى فناء جميل، مضاء بتوهج ذهبي. هناك، خلف ستارة من اللبلاب، كانت البوابة المخفية. بقلب ينبض بسرعة، أدخل لونا المفتاح وأداره."
+//        		+ "انفتحت البوابة بصوت صرير، كاشفة عن حديقة خضراء مليئة بالزهور الزاهية، والنوافير المتلألئة، والمخلوقات السحرية. اتسعت عيون لونا دهشة وهو يخطو إلى الداخل، مدركًا أنه اكتشف مكانًا حيث تتداخل الأحلام والواقع"
+//        		+ "منذ ذلك اليوم، زار لونا الحديقة المسحورة كثيرًا، ليجد الفرح والسلام في حضنها السحري. شارك سره فقط مع أذكى أصدقائه، لضمان بقاء الحديقة ملاذًا لأولئك الذين يؤمنون حقًا بسحر الفضول والمغامرة.";
 //        Map<String, Map<String, Double>> frequency = getPairWiseFrequency(content);
 //
 //        for (String word1 : frequency.keySet()) {
