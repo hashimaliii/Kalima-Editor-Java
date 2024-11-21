@@ -42,7 +42,8 @@ public class TFIDF {
 		}
 		return Math.log((double) allDocuments.size() / (count));
 	}
-
+	
+	// Return VAlue Of TFIDF Of The Passed Word
 	public static double tfIdf(String content, List<String> allDocuments, String word) {
 		double tf = termFrequency(content, word);
 		double idf = inverseDocumentFrequency(allDocuments, word);
