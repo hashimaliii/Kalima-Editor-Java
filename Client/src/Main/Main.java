@@ -4,6 +4,9 @@ import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 
 import Common.iBO;
+import Common.iPLFacade;
+import Common.iViewGUIPO;
+import PL.PLFacade;
 import PL.ViewGUIPO;
 
 public class Main {
@@ -14,8 +17,11 @@ public class Main {
 			iBO bo = (iBO) registry.lookup("BO");
 
 			// Presentation Layer Objects
-			// iViewGUIPO viewGUIPO =
-			new ViewGUIPO(bo);
+			iViewGUIPO viewGUIPO = new ViewGUIPO(bo);
+			iPLFacade plFacade = new PLFacade(viewGUIPO);
+			
+			bo.registerClient(plFacade);
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

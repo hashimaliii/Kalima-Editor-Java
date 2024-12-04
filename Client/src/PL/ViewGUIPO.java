@@ -10,6 +10,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,8 +32,9 @@ import Common.FileDTO;
 import Common.PageDTO;
 import Common.SearchDTO;
 import Common.iBO;
+import Common.iViewGUIPO;
 
-public class ViewGUIPO implements iViewGUIPO {
+public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
     private iBO bo;
     private String labelText = "";
     private FileDTO file;
@@ -50,7 +52,7 @@ public class ViewGUIPO implements iViewGUIPO {
     
     private Thread browseThread, saveThread;
 
-    public ViewGUIPO(iBO bo) {
+    public ViewGUIPO(iBO bo)  throws RemoteException {
         this.bo = bo;
         initializeComponents();
         setupUI();
@@ -333,7 +335,7 @@ public class ViewGUIPO implements iViewGUIPO {
 						e.printStackTrace();
 					}
     	        }
-    	        showMessage(result > 0 ? result + " out of " + files.size() + " Files imported successfully!" : "File import failed.");
+    	        showMessage(result > 0 ? "" + result + " out of " + files.size() + " Files imported successfully!" : "File import failed.");
     		}
     	});
     	browseThread.start();

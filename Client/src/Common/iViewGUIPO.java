@@ -1,8 +1,9 @@
-package PL;
+package Common;
 
+import java.rmi.Remote;
 import java.rmi.RemoteException;
 
-public interface iViewGUIPO {
+public interface iViewGUIPO extends Remote {
 	void initializeComponents() throws RemoteException ;
 	void setupUI() throws RemoteException ;
 	void addActionListeners() throws RemoteException ;
