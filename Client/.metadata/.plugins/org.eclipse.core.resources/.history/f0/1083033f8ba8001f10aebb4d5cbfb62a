@@ -1,5 +1,0 @@
-package Commom;
-
-public interface iBO extends iKalimaEditorBO {
-
-}
