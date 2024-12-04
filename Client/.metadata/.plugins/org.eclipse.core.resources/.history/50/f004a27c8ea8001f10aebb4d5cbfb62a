@@ -1,0 +1,24 @@
+package Main;
+
+import Common.BO;
+import Common.iBO;
+import Common.iKalimaEditorBO;
+import PL.ViewGUIPO;
+import PL.iViewGUIPO;
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		// Data Access Layer Objects
+		iDAO dao = AbstractDAOFactory.getInstance().createDAO();
+		iDAOFacade daoFacade = new DAOFacade(dao);
+		
+		// Business Logic Layer Objects
+		iKalimaEditorBO kalimaEditorBO = new KalimaEditorBO(daoFacade);
+		iBO bo = new BO(kalimaEditorBO);
+		
+		// Presentation Layer Objects
+		iViewGUIPO viewGUIPO = new ViewGUIPO(bo);
+	}
+}

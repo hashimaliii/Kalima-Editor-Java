@@ -1,0 +1,7 @@
+package BLL;
+
+import Commom.iKalimaEditorBO;
+
+public interface iBO extends iKalimaEditorBO {
+
+}
