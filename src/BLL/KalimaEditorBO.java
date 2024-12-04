@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import DAL.Transliteration;
 import DAL.iDAOFacade;
 import DTO.FileDTO;
 import DTO.PageDTO;
@@ -201,5 +202,10 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 	@Override
 	public double tfIdf(String content, List<String> allDocuments, String word) {
 		return TFIDF.tfIdf(content, allDocuments, word);
+	}
+
+	@Override
+	public String removeDiacritics(String text) {
+		return Transliteration.removeDiacritics(text);
 	}
 }

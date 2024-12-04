@@ -201,7 +201,7 @@ public class MariaDBDAO implements iDAO {
 //	            System.out.println("File content successfully updated in the database.");
 				
 			} else {
-				throw new Exception("page row not updated");
+				throw new Exception("page :" + page_number + " row not updated");
 			}
 			
 			query = "SELECT id from pages WHERE file_id = ? AND page_number = ?";

@@ -41,4 +41,6 @@ public interface iKalimaEditorBO {
 	public Map<String, Map<String, double[]>> getPairWiseFrequency(List<PageDTO> page);
 
 	public double tfIdf(String content, List<String> allDocuments, String word);
+	
+	public String removeDiacritics(String text);
 }

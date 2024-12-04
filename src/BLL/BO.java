@@ -95,4 +95,11 @@ public class BO implements iBO {
 	public double tfIdf(String content, List<String> allDocuments, String word) {
 		return TFIDF.tfIdf(content, allDocuments, word);
 	}
+	
+	@Override
+	public String removeDiacritics(String text) {
+    	
+    	String diacriticsAndSymbols = "[\\u0610-\\u061A\\u064B-\\u065F\\u06D6-\\u06DC\\u06DF-\\u06E8\\u06EA-\\u06ED\\u0670\\u0653\\u0654\\u06E5\\u06E6\\u0652]";
+        return text.replaceAll(diacriticsAndSymbols, "").replace("ـ", "");
+    }
 }
