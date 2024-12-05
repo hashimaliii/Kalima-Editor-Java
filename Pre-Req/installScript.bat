@@ -35,14 +35,19 @@ if %errorlevel% neq 0 (
 echo Java installed successfully.
 
 :: Step 2: Install MariaDB
-echo Installing MariaDB...
-start /wait %MARIADB_INSTALLER%
-if %errorlevel% neq 0 (
-    echo MariaDB installation failed.
-    pause
-    exit /b 1
+if not exist "%MARIADB_PATH%\mysql.exe" (
+    echo Installing MariaDB...
+    start /wait %MARIADB_INSTALLER%
+    if %errorlevel% neq 0 (
+       echo MariaDB installation failed.
+       pause
+       exit /b 1
+     )
+     echo MariaDB installed successfully.
+) else (
+    echo MariaDB is already installed.
 )
-echo MariaDB installed successfully.
+
 
 REM Define the path to MariaDB's bin folder
 set "MARIADB_PATH=C:\Program Files\MariaDB 11.5\bin"
