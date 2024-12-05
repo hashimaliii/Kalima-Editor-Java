@@ -36,7 +36,7 @@ echo Java installed successfully.
 
 :: Step 2: Install MariaDB
 echo Installing MariaDB...
-msiexec /i %MARIADB_INSTALLER% /quiet /norestart
+start /wait %MARIADB_INSTALLER%
 if %errorlevel% neq 0 (
     echo MariaDB installation failed.
     pause
