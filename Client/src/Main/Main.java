@@ -1,7 +1,9 @@
 package Main;
 
+import java.io.FileInputStream;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
+import java.util.Properties;
 
 import Common.iBO;
 import Common.iPLFacade;
@@ -13,7 +15,14 @@ public class Main {
 
 	public static void main(String[] args) {
 		try {
-			Registry registry = LocateRegistry.getRegistry("localhost", 1099);
+			
+			String configFilePath = "config.properties";
+			FileInputStream propsInput = new FileInputStream(configFilePath);
+			Properties prop = new Properties();
+			prop.load(propsInput);
+
+			int rmiPort = Integer.parseInt(prop.getProperty("RMI.PORT"));
+			Registry registry = LocateRegistry.getRegistry("localhost", rmiPort);
 			iBO bo = (iBO) registry.lookup("BO");
 
 			// Presentation Layer Objects
