@@ -61,16 +61,7 @@ REM Inform the user
 echo MariaDB path added successfully. Please restart your Command Prompt to apply changes.
 
 
-:: Step 3: Start MariaDB service
-echo Starting MariaDB service...
-net start MariaDB
-if %errorlevel% neq 0 (
-    echo Failed to start MariaDB service. Ensure it is installed properly.
-    pause
-    exit /b 1
-)
-
-:: Step 4: Execute SQL file to create database
+:: Step 3: Execute SQL file to create database
 echo Executing SQL file to create database...
 echo Please enter the MariaDB root password when prompted.
 mysql -u root -p < %SQL_FILE%
