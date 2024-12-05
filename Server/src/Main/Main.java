@@ -25,7 +25,7 @@ public class Main {
 			iKalimaEditorBO kalimaEditorBO = new KalimaEditorBO(daoFacade);
 			iBO bo = new BO(kalimaEditorBO);
 			
-			Registry registry = LocateRegistry.createRegistry(0011);
+			Registry registry = LocateRegistry.createRegistry(1099);
 			registry.rebind("BO", bo);
 			System.out.println("Server is live");
 		}

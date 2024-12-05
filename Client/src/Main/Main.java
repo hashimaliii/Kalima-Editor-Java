@@ -13,7 +13,7 @@ public class Main {
 
 	public static void main(String[] args) {
 		try {
-			Registry registry = LocateRegistry.getRegistry("localhost", 0011);
+			Registry registry = LocateRegistry.getRegistry("localhost", 1099);
 			iBO bo = (iBO) registry.lookup("BO");
 
 			// Presentation Layer Objects

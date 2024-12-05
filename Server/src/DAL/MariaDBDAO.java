@@ -1,16 +1,11 @@
 package DAL;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Properties;
 
 import Common.FileDTO;
 import Common.PageDTO;
@@ -19,25 +14,8 @@ import Common.TransliteratedPageDTO;
 
 public class MariaDBDAO implements iDAO {
 
-	String URL = "jdbc:mariadb://localhost:3306/";
-	String USERNAME = "";
-	String PASSWORD = "";
-
 	public MariaDBDAO() {
-		try {
-			String configFilePath = "config.properties";
-			FileInputStream propsInput = new FileInputStream(configFilePath);
-			Properties prop = new Properties();
-			prop.load(propsInput);
-
-			URL += prop.getProperty("DATABASE.NAME");
-			USERNAME = prop.getProperty("DATABASE.USERNAME");
-			PASSWORD = prop.getProperty("DATABASE.PASSWORD");
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+		MariaDBConnection.setupMariaDBConnection();
 	}
 
 	@Override
@@ -74,7 +52,7 @@ public class MariaDBDAO implements iDAO {
 		int rowsInserted = 0;
 		Connection conn = null;
 		try {
-			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+			conn = MariaDBConnection.getConnection();
 			conn.setAutoCommit(false);
 
 			// Creating File in DB
@@ -142,13 +120,13 @@ public class MariaDBDAO implements iDAO {
 			}
 
 			conn.commit();
-			conn.close();
+			MariaDBConnection.closeConnection();
 			return true;
 		} catch (Exception e) {
 			e.printStackTrace();
 			try {
 				conn.rollback();
-				conn.close();
+				MariaDBConnection.closeConnection();
 			} catch (SQLException e1) {
 				e.printStackTrace();
 			}
@@ -166,7 +144,7 @@ public class MariaDBDAO implements iDAO {
 
 		try {
 
-			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+			conn = MariaDBConnection.getConnection();
 			conn.setAutoCommit(false);
 			// String query = "UPDATE files SET content = ?, hash = ?, name = ? WHERE id =
 			// ?";
@@ -226,16 +204,11 @@ public class MariaDBDAO implements iDAO {
 			}
 
 			conn.commit();
-			conn.close();
+			MariaDBConnection.closeConnection();
 			return true;
 		} catch (Exception e) {
 			e.printStackTrace();
-			try {
-				conn.rollback();
-				conn.close();
-			} catch (SQLException e1) {
-				e.printStackTrace();
-			}
+			MariaDBConnection.closeConnection();
 			return false;
 		}
 	}
@@ -247,7 +220,7 @@ public class MariaDBDAO implements iDAO {
 		PreparedStatement stmt = null;
 		Connection conn = null;
 		try {
-			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+			conn = MariaDBConnection.getConnection();
 			stmt = conn.prepareStatement(query);
 			stmt.setInt(1, id); // Set the id for deletion
 
@@ -259,15 +232,11 @@ public class MariaDBDAO implements iDAO {
 				throw new Exception("row not deleted");
 			}
 
-			conn.close();
+			MariaDBConnection.closeConnection();
 			return true;
 		} catch (Exception e) {
 			e.printStackTrace();
-			try {
-				conn.close();
-			} catch (SQLException e1) {
-				e1.printStackTrace();
-			}
+			MariaDBConnection.closeConnection();
 			return false;
 		}
 	}
@@ -277,7 +246,7 @@ public class MariaDBDAO implements iDAO {
 
 		Connection conn = null;
 		try {
-			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+			conn = MariaDBConnection.getConnection();
 
 			List<FileDTO> files = new ArrayList<>();
 
@@ -323,16 +292,12 @@ public class MariaDBDAO implements iDAO {
 				files.add(new FileDTO(id, name, pages, hash, created_date, modified_date));
 			}
 
-			conn.close();
+			MariaDBConnection.closeConnection();
 			return files;
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			try {
-				conn.close();
-			} catch (SQLException e1) {
-				e1.printStackTrace();
-			}
+			MariaDBConnection.closeConnection();
 			return null;
 		}
 	}
