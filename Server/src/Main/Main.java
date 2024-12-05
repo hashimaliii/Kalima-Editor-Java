@@ -1,7 +1,11 @@
 package Main;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
+import java.util.Properties;
 
 import BLL.BO;
 import BLL.KalimaEditorBO;
@@ -15,21 +19,26 @@ import DAL.iDAOFacade;
 public class Main {
 
 	public static void main(String[] args) {
-		
-		try{
+
+		try {
 			// Data Access Layer Objects
 			iDAO dao = AbstractDAOFactory.getInstance().createDAO();
 			iDAOFacade daoFacade = new DAOFacade(dao);
-			
+
 			// Business Logic Layer Objects
 			iKalimaEditorBO kalimaEditorBO = new KalimaEditorBO(daoFacade);
 			iBO bo = new BO(kalimaEditorBO);
-			
-			Registry registry = LocateRegistry.createRegistry(0011);
+
+			String configFilePath = "config.properties";
+			FileInputStream propsInput = new FileInputStream(configFilePath);
+			Properties prop = new Properties();
+			prop.load(propsInput);
+
+			int rmiPort = Integer.parseInt(prop.getProperty("RMI.PORT"));
+			Registry registry = LocateRegistry.createRegistry(rmiPort);
 			registry.rebind("BO", bo);
 			System.out.println("Server is live");
-		}
-		catch(Exception e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}

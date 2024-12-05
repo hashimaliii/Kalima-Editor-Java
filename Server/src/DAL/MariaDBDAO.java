@@ -19,7 +19,7 @@ import Common.TransliteratedPageDTO;
 
 public class MariaDBDAO implements iDAO {
 
-	String URL = "jdbc:mariadb://localhost:3306/";
+	String URL = "";
 	String USERNAME = "";
 	String PASSWORD = "";
 
@@ -30,6 +30,7 @@ public class MariaDBDAO implements iDAO {
 			Properties prop = new Properties();
 			prop.load(propsInput);
 
+			URL = prop.getProperty("DATABASE.URL");
 			URL += prop.getProperty("DATABASE.NAME");
 			USERNAME = prop.getProperty("DATABASE.USERNAME");
 			PASSWORD = prop.getProperty("DATABASE.PASSWORD");
