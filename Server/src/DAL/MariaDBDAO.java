@@ -41,7 +41,7 @@ public class MariaDBDAO implements iDAO {
 	}
 
 	@Override
-	public boolean createFile(String nameOfFile, String content) {
+	public synchronized boolean createFile(String nameOfFile, String content) {
 
 		String hash;
 		List<PageDTO> pages = new ArrayList<>();
@@ -157,7 +157,7 @@ public class MariaDBDAO implements iDAO {
 	}
 
 	@Override
-	public boolean updateFilePage(int file_id, int page_number, String nameOfFile, String content) {
+	public synchronized boolean updateFilePage(int file_id, int page_number, String nameOfFile, String content) {
 
 		String query = "";
 		PreparedStatement stmt = null;
@@ -241,7 +241,7 @@ public class MariaDBDAO implements iDAO {
 	}
 
 	@Override
-	public boolean deleteFile(int id) {
+	public synchronized boolean deleteFile(int id) {
 
 		String query = "DELETE FROM files WHERE id = ?";
 		PreparedStatement stmt = null;
@@ -355,7 +355,7 @@ public class MariaDBDAO implements iDAO {
 	}
 
 	@Override
-	public int importFiles(List<FileDTO> files) {
+	public synchronized int importFiles(List<FileDTO> files) {
 		int count = 0;
 		for (FileDTO file : files) {
 			String nameOfFile = file.getName();
