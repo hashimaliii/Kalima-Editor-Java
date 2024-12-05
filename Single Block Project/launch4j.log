@@ -1,0 +1,33 @@
+
+
+Version:	3.50
+CmdLine:	C:\Users\hashi\Downloads\KalimaEditor.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\hashi\Downloads\.
+Requires JDK:	No
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Users\hashi\AppData\Local\Microsoft\WindowsApps;C:\Users\hashi\AppData\Local\GitHubDesktop\bin;C:\Users\hashi\AppData\Roaming\npm;C:\Users\hashi\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Java\jre1.8.0_431\bin
+JRE paths:	;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Users\hashi\AppData\Local\Microsoft\WindowsApps;C:\Users\hashi\AppData\Local\GitHubDesktop\bin;C:\Users\hashi\AppData\Roaming\npm;C:\Users\hashi\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Java\jre1.8.0_431\bin
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\WINDOWS\system32\bin\javaw.exe (not found)
+Check launcher:	C:\WINDOWS\bin\javaw.exe (not found)
+Check launcher:	C:\WINDOWS\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\WINDOWS\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\WINDOWS\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Users\hashi\AppData\Local\Microsoft\WindowsApps\bin\javaw.exe (not found)
+Check launcher:	C:\Users\hashi\AppData\Local\GitHubDesktop\bin\javaw.exe (not found)
+Check launcher:	C:\Users\hashi\AppData\Roaming\npm\bin\javaw.exe (not found)
+Check launcher:	C:\Users\hashi\AppData\Local\Programs\Microsoft VS Code\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Java\jre1.8.0_431\bin\javaw.exe (OK)
+Version string: 1.008.000_431 / 32-Bit (OK)
+Launcher:	C:\Program Files (x86)\Java\jre1.8.0_431\bin\javaw.exe
+Launcher args:	-jar "C:\Users\hashi\Downloads\KalimaEditor.exe"
+Args length:	48/32768 chars
+Exit code:	0
