@@ -5,14 +5,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import DAL.Transliteration;
 import DAL.iDAOFacade;
 import DTO.FileDTO;
 import DTO.PageDTO;
 import DTO.SearchDTO;
+import PL.ViewGUIPO;
 
 public class KalimaEditorBO implements iKalimaEditorBO {
 
+	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
 	iDAOFacade dao;
 	private final int minSearchCharacter = 3;
 	private final int searchPrefixPostfixWordCount = 3;
@@ -26,7 +31,7 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 		try {
 			return dao.createFile(nameOfFile, content);
 		} catch (Exception e) {
-//			System.out.println(e.getMessage());
+			logger.error(e.getMessage());
 			return false;
 		}
 	}
@@ -36,7 +41,7 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 		try {
 			return dao.updateFilePage(file_id, page_number, nameOfFile, content);
 		} catch (Exception e) {
-//			System.out.println(e.getMessage());
+			logger.error(e.getMessage());
 			return false;
 		}
 	}
@@ -46,7 +51,7 @@ public class KalimaEditorBO implements iKalimaEditorBO {
 		try {
 			return dao.deleteFile(id);
 		} catch (Exception e) {
-//			System.out.println(e.getMessage());
+			logger.error(e.getMessage());
 			return false;
 		}
 	}

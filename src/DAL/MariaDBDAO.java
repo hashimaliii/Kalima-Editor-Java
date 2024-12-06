@@ -12,12 +12,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import DTO.FileDTO;
 import DTO.PageDTO;
 import DTO.TransliteratedPageDTO;
+import PL.ViewGUIPO;
 
 public class MariaDBDAO implements iDAO {
 
+	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	
 	String URL = "";
 	String USERNAME = "";
 	String PASSWORD = "";
@@ -34,9 +40,9 @@ public class MariaDBDAO implements iDAO {
 			USERNAME = prop.getProperty("DATABASE.USERNAME");
 			PASSWORD = prop.getProperty("DATABASE.PASSWORD");
 		} catch (FileNotFoundException e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		} catch (IOException e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 	}
 
@@ -65,8 +71,8 @@ public class MariaDBDAO implements iDAO {
 			pages = Pagination.paginateText(content);
 
 		} catch (Exception e) {
+			logger.error(e.getMessage());
 			return false;
-//			e.printStackTrace();
 		}
 
 		String query = "";
@@ -145,12 +151,12 @@ public class MariaDBDAO implements iDAO {
 			conn.close();
 			return true;
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 			try {
 				conn.rollback();
 				conn.close();
 			} catch (SQLException e1) {
-				e.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 			return false;
 		}
@@ -229,12 +235,12 @@ public class MariaDBDAO implements iDAO {
 			conn.close();
 			return true;
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 			try {
 				conn.rollback();
 				conn.close();
 			} catch (SQLException e1) {
-				e.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 			return false;
 		}
@@ -262,11 +268,11 @@ public class MariaDBDAO implements iDAO {
 			conn.close();
 			return true;
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 			try {
 				conn.close();
 			} catch (SQLException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 			return false;
 		}
@@ -327,11 +333,11 @@ public class MariaDBDAO implements iDAO {
 			return files;
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 			try {
 				conn.close();
 			} catch (SQLException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 			return null;
 		}
@@ -349,7 +355,7 @@ public class MariaDBDAO implements iDAO {
 				}
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 		return null;
 	}

@@ -26,12 +26,17 @@ import javax.swing.JTextArea;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 
+import org.apache.logging.log4j.*;
+
 import BLL.iBO;
 import DTO.FileDTO;
 import DTO.PageDTO;
 import DTO.SearchDTO;
 
 public class ViewGUIPO implements iViewGUIPO {
+	
+	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	
 	private iBO bo;
 	private String labelText = "";
 	private FileDTO file;
@@ -66,7 +71,7 @@ public class ViewGUIPO implements iViewGUIPO {
 					try {
 						browseThread.join(60000);
 					} catch (InterruptedException e1) {
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 					}
 				}
 			}
@@ -242,112 +247,112 @@ public class ViewGUIPO implements iViewGUIPO {
 			try {
 				createFile();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		importFileButton.addActionListener(e -> {
 			try {
 				importFile();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		saveFileButton.addActionListener(e -> {
 			try {
 				saveFile();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		deleteFileButton.addActionListener(e -> {
 			try {
 				deleteFile();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		openListFileButton.addActionListener(e -> {
 			try {
 				openFileList();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		transliterateFileButton.addActionListener(e -> {
 			try {
 				openTransliteration();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		nextButton.addActionListener(e -> {
 			try {
 				viewNextPage();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		prevButton.addActionListener(e -> {
 			try {
 				viewPrevPage();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		searchWordButton.addActionListener(e -> {
 			try {
 				this.searchWord();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		extractLemmasButton.addActionListener(e -> {
 			try {
 				extractLemmas();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		extractPOSTagsButton.addActionListener(e -> {
 			try {
 				extractPOSTags();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		extractRootsButton.addActionListener(e -> {
 			try {
 				extractRoots();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		stemTextButton.addActionListener(e -> {
 			try {
 				stemText();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		segmentTextButton.addActionListener(e -> {
 			try {
 				segmentText();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		pkPklButton.addActionListener(e -> {
 			try {
 				calculatePkPkl();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		tfIdfButton.addActionListener(e -> {
 			try {
 				calculateTfIdf();
 			} catch (Exception e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 	}
@@ -361,6 +366,7 @@ public class ViewGUIPO implements iViewGUIPO {
 				openFileList();
 			}
 			showMessage(result ? "File created successfully!" : "File creation failed.");
+			logger.info(result ? "File created successfully!" : "File creation failed.");
 		}
 	}
 
@@ -373,7 +379,7 @@ public class ViewGUIPO implements iViewGUIPO {
 				try {
 					result = bo.importFiles(files);
 				} catch (Exception e) {
-					e.printStackTrace();
+					logger.error(e.getMessage());
 					return;
 				}
 
@@ -381,11 +387,20 @@ public class ViewGUIPO implements iViewGUIPO {
 					try {
 						openFileList();
 					} catch (Exception e) {
-						e.printStackTrace();
+						logger.error(e.getMessage());
 					}
 				}
-				showMessage(result > 0 ? "" + result + " out of " + files.size() + " Files imported successfully!"
-						: "File import failed.");
+				if (result > 0)
+				{
+					showMessage("" + result + " out of " + files.size() + " Files imported successfully!");
+					logger.info("" + result + " out of " + files.size() + " Files imported successfully!");
+				}
+				else
+				{
+					showMessage("File import failed.");
+					logger.error("File import failed.");
+				}
+
 			}
 		});
 		browseThread.start();
@@ -395,8 +410,16 @@ public class ViewGUIPO implements iViewGUIPO {
 		int file_id = id;
 		int page_number = index + 1;
 		boolean result = bo.updateFile(file_id, page_number, name, fileTextArea.getText());
-		showMessage(result ? "File " + name + " saved successfully!" : "File save failed.");
-		openFileList();
+		if (result)
+		{
+			showMessage("File " + name + " saved successfully!");
+			logger.info("File " + name + " saved successfully!");
+		}
+		else
+		{
+			showMessage("File save failed.");
+			logger.error("File save failed.");
+		}
 	}
 
 	public void searchWord() {
@@ -404,7 +427,9 @@ public class ViewGUIPO implements iViewGUIPO {
 		List<SearchDTO> foundWords = bo.searchWord(word);
 
 		if (foundWords == null || foundWords.isEmpty()) {
+			
 			showMessage("No results found for: " + word);
+			logger.error("No results found for: " + word);
 		} else {
 			showSearchResults(foundWords);
 		}
@@ -471,13 +496,24 @@ public class ViewGUIPO implements iViewGUIPO {
 		boolean result = bo.deleteFile(id);
 		openFileList();
 		fileFrame.dispose();
-		showMessage(result ? "File deleted successfully!" : "File deletion failed.");
+		if (result)
+		{
+			showMessage("File " + name + " deleted successfully!");
+			logger.info("File " + name + " deleted successfully!");
+		}
+		else
+		{
+			showMessage("File deletion failed.");
+			logger.error("File deletion failed.");
+		}
 		openFileList();
 	}
 
 	public void openFileList() {
 		List<FileDTO> files = bo.getFiles();
 		if (files == null || files.isEmpty()) {
+
+			logger.error("Files not found");
 			showMessage("Files not found");
 			return;
 		}
@@ -519,7 +555,8 @@ public class ViewGUIPO implements iViewGUIPO {
 					try {
 						file = bo.getFile(id);
 					} catch (Exception e1) {
-						e1.printStackTrace();
+
+						logger.error(e1.getMessage());
 						return;
 					}
 					try {
@@ -532,7 +569,7 @@ public class ViewGUIPO implements iViewGUIPO {
 										Thread.sleep(10000);
 										saveFile();
 									} catch (Exception e) {
-										e.printStackTrace();
+										logger.error(e.getMessage());
 									}
 								}
 							});
@@ -544,7 +581,7 @@ public class ViewGUIPO implements iViewGUIPO {
 						} else {
 						}
 					} catch (Exception e1) {
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 						return;
 					}
 				} else if (e.getClickCount() == 1) {
@@ -558,7 +595,7 @@ public class ViewGUIPO implements iViewGUIPO {
 					try {
 						file = bo.getFile(id);
 					} catch (Exception e1) {
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 						return;
 					}
 					try {
@@ -568,12 +605,11 @@ public class ViewGUIPO implements iViewGUIPO {
 							for (int i = 0; i < file.getPages().size(); ++i) {
 								allDocContent += file.getPages().get(i).getContent();
 							}
-							System.out.println(allDocContent);
 						} else {
 						}
 					} catch (Exception e1) {
 						// TODO Auto-generated catch block
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 						return;
 					}
 				}
@@ -633,6 +669,7 @@ public class ViewGUIPO implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.warn("Please select a file first.");
 					return;
 				}
 //    	allDocContent = bo.removeDiacritics(allDocContent);
@@ -641,6 +678,7 @@ public class ViewGUIPO implements iViewGUIPO {
 					lemmas = bo.extractLemmas(allDocContent);
 				} catch (Exception e) {
 					showMessage("Couldn't fetch Lemmatization.");
+					logger.warn("Couldn't fetch Lemmatization.");
 					return;
 				}
 				showStats(lemmas, false, lemmaFrame);
@@ -655,6 +693,7 @@ public class ViewGUIPO implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.warn("Please select a file first.");
 					return;
 				}
 				// allDocContent = bo.removeDiacritics(allDocContent);
@@ -663,6 +702,7 @@ public class ViewGUIPO implements iViewGUIPO {
 					postTags = bo.extractPOSTags(allDocContent);
 				} catch (Exception e) {
 					showMessage("Couldn't fetch POS Tags.");
+					logger.warn("Couldn't fetch POS Tags.");
 					return;
 				}
 				HashMap<String, String> postTags2 = new HashMap<>();
@@ -684,6 +724,7 @@ public class ViewGUIPO implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.warn("Please select a file first.");
 					return;
 				}
 //    	allDocContent = bo.removeDiacritics(allDocContent);
@@ -692,6 +733,7 @@ public class ViewGUIPO implements iViewGUIPO {
 					roots = bo.extractRoots(allDocContent);
 				} catch (Exception e) {
 					showMessage("Couldn't fetch Root.");
+					logger.warn("Couldn't fetch Root.");
 					return;
 				}
 				showStats(roots, false, rootFrame);
@@ -706,6 +748,7 @@ public class ViewGUIPO implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.warn("Please select a file first.");
 					return;
 				}
 //    	allDocContent = bo.removeDiacritics(allDocContent);
@@ -715,6 +758,7 @@ public class ViewGUIPO implements iViewGUIPO {
 					showStats(stems, false, stemFrame);
 				} catch (Exception e) {
 					showMessage("Couldn't fetch Stemming.");
+					logger.warn("Couldn't fetch Stemming.");
 					return;
 				}
 			}
@@ -728,6 +772,7 @@ public class ViewGUIPO implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.warn("Please select a file first.");
 					return;
 				}
 //    	allDocContent = bo.removeDiacritics(allDocContent);
@@ -741,6 +786,7 @@ public class ViewGUIPO implements iViewGUIPO {
 					showStats(segments2, true, segmentFrame);
 				} catch (Exception e) {
 					showMessage("Couldn't fetch Segments.");
+					logger.warn("Couldn't fetch Segments.");
 					return;
 				}
 
@@ -787,6 +833,7 @@ public class ViewGUIPO implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.warn("Please select a file first.");
 					return;
 				}
 
@@ -796,6 +843,7 @@ public class ViewGUIPO implements iViewGUIPO {
 					pkPklResults = bo.getPairWiseFrequency(bo.getFile(id).getPages());
 				} catch (Exception e) {
 					showMessage("Couldn't fetch PMI/PKL.");
+					logger.warn("Couldn't fetch PMI/PKL.");
 					return;
 				}
 
@@ -837,6 +885,7 @@ public class ViewGUIPO implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.warn("Please select a file first.");
 					return;
 				}
 				String word = JOptionPane.showInputDialog("Enter Word: ");
@@ -851,13 +900,16 @@ public class ViewGUIPO implements iViewGUIPO {
 					}
 				} catch (Exception e) {
 					showMessage("Couldn't calculate TF/IDF.");
+					logger.warn("Couldn't calculate TF/IDF.");
 					return;
 				}
 
 				try {
 					showMessage("Word: " + word + " TF/IDF value: " + bo.tfIdf(allDocContent, pageContent, word));
+					logger.info("Word: " + word + " TF/IDF value: " + bo.tfIdf(allDocContent, pageContent, word));
 				} catch (Exception e) {
 					showMessage("Couldn't calculate TF/IDF.");
+					logger.warn("Couldn't calculate TF/IDF.");
 					return;
 				}
 			}

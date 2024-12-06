@@ -2,9 +2,14 @@ package BLL;
 
 import java.util.HashMap;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import PL.ViewGUIPO;
 import net.oujda_nlp_team.AlKhalil2Analyzer;
 
 public class Stemming {
+	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
 	public static HashMap<String, String> stemWords(String text) {
 		HashMap<String, String> stems = new HashMap<>();
 		String[] words = text.split("\\s+");
@@ -20,10 +25,10 @@ public class Stemming {
 					}
 				}
 			} else {
-				System.err.println("Failed to initialize AlKhalil2Analyzer.");
+				logger.error("Failed to initialize AlKhalil2Analyzer.");
 			}
 		} catch (Exception e) {
-			System.err.println("Error while stemming words: " + e.getMessage());
+			logger.error("Error while stemming words: " + e.getMessage());
 		}
 		return stems;
 

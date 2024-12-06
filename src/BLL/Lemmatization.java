@@ -2,9 +2,14 @@ package BLL;
 
 import java.util.HashMap;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import PL.ViewGUIPO;
 import net.oujda_nlp_team.AlKhalil2Analyzer;
 
 public class Lemmatization {
+	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
 	// Extracts the lemma for each word in the given text
     public static HashMap<String, String> extractLemmas(String text) {
         HashMap<String, String> lemmas = new HashMap<>();
@@ -26,10 +31,10 @@ public class Lemmatization {
                     }
                 }
             } else {
-                System.err.println("Failed to initialize AlKhalil2Analyzer.");
+    			logger.error("Failed to initialize AlKhalil2Analyzer.");
             }
         } catch (Exception e) {
-            System.err.println("Error while extracting lemmas: " + e.getMessage());
+        	logger.error("Error while extracting lemmas: " + e.getMessage());
         }
         return lemmas;
     }

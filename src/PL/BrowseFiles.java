@@ -8,9 +8,14 @@ import java.util.List;
 
 import javax.swing.JFileChooser;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import DTO.FileDTO;
 
 public class BrowseFiles {
+
+	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
 	
 	public static List<FileDTO> browseFiles() {
 		JFileChooser fileChooser = new JFileChooser();
@@ -30,7 +35,7 @@ public class BrowseFiles {
 				try {
 				files.add(new FileDTO(file.getName(), readFileAsString(file.getAbsolutePath())));
 				} catch (Exception e) {
-					e.printStackTrace();
+					logger.error(e.getMessage());
 				}
 			}
 		}
