@@ -15,7 +15,7 @@ import DTO.FileDTO;
 
 public class BrowseFiles {
 
-	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	private static final Logger logger = LogManager.getLogger(BrowseFiles.class);
 	
 	public static List<FileDTO> browseFiles() {
 		JFileChooser fileChooser = new JFileChooser();

@@ -22,7 +22,7 @@ import PL.ViewGUIPO;
 
 public class MariaDBDAO implements iDAO {
 
-	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	private static final Logger logger = LogManager.getLogger(MariaDBDAO.class);
 	
 	String URL = "";
 	String USERNAME = "";

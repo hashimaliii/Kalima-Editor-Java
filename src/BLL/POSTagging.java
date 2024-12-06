@@ -12,7 +12,7 @@ import net.oujda_nlp_team.AlKhalil2Analyzer;
 import net.oujda_nlp_team.entity.Result;
 
 public class POSTagging {
-	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	private static final Logger logger = LogManager.getLogger(POSTagging.class);
 
     // Extracts Part-of-Speech (POS) tags for each word in the given text
     public static HashMap<String, List<String>> extractPOSTags(String text) {

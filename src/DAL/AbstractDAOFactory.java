@@ -11,7 +11,7 @@ import PL.ViewGUIPO;
 
 public abstract class AbstractDAOFactory implements iDAOFactory {
 	private static iDAOFactory instance = null;
-	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	private static final Logger logger = LogManager.getLogger(AbstractDAOFactory.class);
 
 	public static final iDAOFactory getInstance() {
 		if (instance == null) {

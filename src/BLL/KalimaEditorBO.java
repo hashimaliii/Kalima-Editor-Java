@@ -17,7 +17,7 @@ import PL.ViewGUIPO;
 
 public class KalimaEditorBO implements iKalimaEditorBO {
 
-	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	private static final Logger logger = LogManager.getLogger(KalimaEditorBO.class);
 	iDAOFacade dao;
 	private final int minSearchCharacter = 3;
 	private final int searchPrefixPostfixWordCount = 3;

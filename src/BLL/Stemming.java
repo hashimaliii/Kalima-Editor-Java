@@ -9,7 +9,7 @@ import PL.ViewGUIPO;
 import net.oujda_nlp_team.AlKhalil2Analyzer;
 
 public class Stemming {
-	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	private static final Logger logger = LogManager.getLogger(Stemming.class);
 	public static HashMap<String, String> stemWords(String text) {
 		HashMap<String, String> stems = new HashMap<>();
 		String[] words = text.split("\\s+");

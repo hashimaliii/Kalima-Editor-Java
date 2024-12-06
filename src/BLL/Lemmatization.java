@@ -9,7 +9,7 @@ import PL.ViewGUIPO;
 import net.oujda_nlp_team.AlKhalil2Analyzer;
 
 public class Lemmatization {
-	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
+	private static final Logger logger = LogManager.getLogger(Lemmatization.class);
 	// Extracts the lemma for each word in the given text
     public static HashMap<String, String> extractLemmas(String text) {
         HashMap<String, String> lemmas = new HashMap<>();
