@@ -35,6 +35,10 @@ import Common.iBO;
 import Common.iViewGUIPO;
 
 public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -314584299965454575L;
 	private iBO bo;
 	private String labelText = "";
 	private FileDTO file;
@@ -572,7 +576,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 							for (int i = 0; i < file.getPages().size(); ++i) {
 								allDocContent += file.getPages().get(i).getContent();
 							}
-							System.out.println(allDocContent);
+							//System.out.println(allDocContent);
 						} else {
 						}
 					} catch (Exception e1) {
