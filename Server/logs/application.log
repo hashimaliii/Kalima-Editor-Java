@@ -1,0 +1,5 @@
+2024-12-06 12:35:24.916 [main] INFO  Main.Main - Server is live
+2024-12-06 12:35:45.768 [RMI TCP Connection(2)-10.100.13.219] INFO  BLL.BO - Client Registered
+2024-12-06 12:35:48.727 [RMI TCP Connection(2)-10.100.13.219] ERROR BLL.KalimaEditorBO - (conn=20) Unknown database 'kalimaeditorfake'
+2024-12-06 12:35:48.728 [RMI TCP Connection(2)-10.100.13.219] ERROR BLL.KalimaEditorBO - Cannot invoke "java.sql.Connection.prepareStatement(String)" because "conn" is null
+2024-12-06 12:35:48.728 [RMI TCP Connection(2)-10.100.13.219] ERROR BLL.KalimaEditorBO - Cannot invoke "java.util.List.iterator()" because "files" is null
