@@ -8,8 +8,14 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import BLL.KalimaEditorBO;
+
 public class MariaDBConnection {
-	static String URL = "jdbc:mariadb://localhost:3306/";
+	private static final Logger logger = LogManager.getLogger(KalimaEditorBO.class);
+	static String URL = "";
 	static String USERNAME = "";
 	static String PASSWORD = "";
 	static Connection connection;
@@ -25,14 +31,15 @@ public class MariaDBConnection {
 			Properties prop = new Properties();
 			prop.load(propsInput);
 
+			URL = prop.getProperty("DATABASE.URL");
 			URL += prop.getProperty("DATABASE.NAME");
 			USERNAME = prop.getProperty("DATABASE.USERNAME");
 			PASSWORD = prop.getProperty("DATABASE.PASSWORD");
 			
 		} catch (FileNotFoundException e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		} catch (IOException e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 	}
 	
@@ -41,7 +48,7 @@ public class MariaDBConnection {
 			connection = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 			return connection;
 		} catch (SQLException e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 		return null;
 	}
@@ -53,7 +60,7 @@ public class MariaDBConnection {
 				return true; 
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 		return false;
 	}

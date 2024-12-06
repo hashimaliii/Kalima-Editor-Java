@@ -1,6 +1,5 @@
 package BLL;
 
-import java.util.Arrays;
 import java.util.List;
 
 import DAL.Transliteration;

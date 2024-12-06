@@ -8,15 +8,18 @@ import java.util.List;
 
 import javax.swing.JFileChooser;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import Common.FileDTO;
 
 public class BrowseFiles {
-	
+
+	private static final Logger logger = LogManager.getLogger(BrowseFiles.class);
 	public static List<FileDTO> browseFiles() {
 		JFileChooser fileChooser = new JFileChooser();
 
 		fileChooser.setCurrentDirectory(new File("D:\\"));
-		System.out.println("Hello");
 		fileChooser.setMultiSelectionEnabled(true);
 
 		int response = fileChooser.showSaveDialog(null);
@@ -30,7 +33,7 @@ public class BrowseFiles {
 				try {
 				files.add(new FileDTO(file.getName(), readFileAsString(file.getAbsolutePath())));
 				} catch (Exception e) {
-					e.printStackTrace();
+					logger.error(e.getMessage());
 				}
 			}
 		}

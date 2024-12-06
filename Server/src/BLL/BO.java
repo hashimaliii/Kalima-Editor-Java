@@ -6,6 +6,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import Common.FileDTO;
 import Common.PageDTO;
 import Common.SearchDTO;
@@ -15,6 +18,7 @@ import Common.iPLFacade;
 
 public class BO extends UnicastRemoteObject implements iBO {
 
+	private static final Logger logger = LogManager.getLogger(BO.class);
 	iKalimaEditorBO kalimaEditorBO;
 	iPLFacade currClient;
 
@@ -132,10 +136,12 @@ public class BO extends UnicastRemoteObject implements iBO {
 		{
 			this.currClient = client;
 			notify("Client Registered");
+			logger.info("Client Registered");
 			return true;
 		}
 		catch (Exception e) {
 			notify("Client not Registered");
+			logger.error("Client not Registered");
 			return false;
 		}
 	}

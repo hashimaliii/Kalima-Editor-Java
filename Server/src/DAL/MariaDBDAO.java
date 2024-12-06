@@ -7,12 +7,17 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import BLL.KalimaEditorBO;
 import Common.FileDTO;
 import Common.PageDTO;
 import Common.Pagination;
 import Common.TransliteratedPageDTO;
 
 public class MariaDBDAO implements iDAO {
+	private static final Logger logger = LogManager.getLogger(KalimaEditorBO.class);
 
 	public MariaDBDAO() {
 		MariaDBConnection.setupMariaDBConnection();
@@ -43,6 +48,7 @@ public class MariaDBDAO implements iDAO {
 			pages = Pagination.paginateText(content);
 
 		} catch (Exception e) {
+			logger.error(e.getMessage());
 			return false;
 //			e.printStackTrace();
 		}
@@ -123,12 +129,12 @@ public class MariaDBDAO implements iDAO {
 			MariaDBConnection.closeConnection();
 			return true;
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 			try {
 				conn.rollback();
 				MariaDBConnection.closeConnection();
 			} catch (SQLException e1) {
-				e.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 			return false;
 		}
@@ -207,7 +213,7 @@ public class MariaDBDAO implements iDAO {
 			MariaDBConnection.closeConnection();
 			return true;
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 			MariaDBConnection.closeConnection();
 			return false;
 		}
@@ -235,7 +241,7 @@ public class MariaDBDAO implements iDAO {
 			MariaDBConnection.closeConnection();
 			return true;
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 			MariaDBConnection.closeConnection();
 			return false;
 		}
@@ -296,7 +302,7 @@ public class MariaDBDAO implements iDAO {
 			return files;
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 			MariaDBConnection.closeConnection();
 			return null;
 		}
@@ -314,7 +320,7 @@ public class MariaDBDAO implements iDAO {
 				}
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 		return null;
 	}

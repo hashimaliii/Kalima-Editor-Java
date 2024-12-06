@@ -1,5 +1,6 @@
 package PL;
 
+import org.apache.logging.log4j.*;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
@@ -35,9 +36,8 @@ import Common.iBO;
 import Common.iViewGUIPO;
 
 public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
-	/**
-	 * 
-	 */
+	
+	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
 	private static final long serialVersionUID = -314584299965454575L;
 	private iBO bo;
 	private String labelText = "";
@@ -72,7 +72,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					try {
 						browseThread.join(60000);
 					} catch (InterruptedException e1) {
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 					}
 				}
 			}
@@ -248,112 +248,112 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			try {
 				createFile();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		importFileButton.addActionListener(e -> {
 			try {
 				importFile();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		saveFileButton.addActionListener(e -> {
 			try {
 				saveFile();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		deleteFileButton.addActionListener(e -> {
 			try {
 				deleteFile();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		openListFileButton.addActionListener(e -> {
 			try {
 				openFileList();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		transliterateFileButton.addActionListener(e -> {
 			try {
 				openTransliteration();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		nextButton.addActionListener(e -> {
 			try {
 				viewNextPage();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		prevButton.addActionListener(e -> {
 			try {
 				viewPrevPage();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		searchWordButton.addActionListener(e -> {
 			try {
 				this.searchWord();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		extractLemmasButton.addActionListener(e -> {
 			try {
 				extractLemmas();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		extractPOSTagsButton.addActionListener(e -> {
 			try {
 				extractPOSTags();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		extractRootsButton.addActionListener(e -> {
 			try {
 				extractRoots();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		stemTextButton.addActionListener(e -> {
 			try {
 				stemText();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		segmentTextButton.addActionListener(e -> {
 			try {
 				segmentText();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		pkPklButton.addActionListener(e -> {
 			try {
 				calculatePkPkl();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 		tfIdfButton.addActionListener(e -> {
 			try {
 				calculateTfIdf();
 			} catch (RemoteException e1) {
-				e1.printStackTrace();
+				logger.error(e1.getMessage());
 			}
 		});
 	}
@@ -366,7 +366,16 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			if (result) {
 				openFileList();
 			}
-			showMessage(result ? "File created successfully!" : "File creation failed.");
+			if (result)
+			{
+				logger.info("File created successfully!");
+				showMessage("File created successfully!");
+			}
+			else
+			{
+				logger.error("File creation failed.");
+				showMessage("File creation failed.");
+			}
 		}
 	}
 
@@ -379,7 +388,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 				try {
 					result = bo.importFiles(files);
 				} catch (RemoteException e) {
-					e.printStackTrace();
+					logger.error(e.getMessage());
 					return;
 				}
 
@@ -387,11 +396,20 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					try {
 						openFileList();
 					} catch (RemoteException e) {
-						e.printStackTrace();
+						logger.error(e.getMessage());
 					}
 				}
-				showMessage(result > 0 ? "" + result + " out of " + files.size() + " Files imported successfully!"
-						: "File import failed.");
+
+				if (result > 0)
+				{
+					logger.info("" + result + " out of " + files.size() + " Files imported successfully!");
+					showMessage("" + result + " out of " + files.size() + " Files imported successfully!");
+				}
+				else
+				{
+					logger.error("File import failed.");
+					showMessage("File import failed.");
+				}
 			}
 		});
 		browseThread.start();
@@ -401,7 +419,17 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		int file_id = id;
 		int page_number = index + 1;
 		boolean result = bo.updateFile(file_id, page_number, name, fileTextArea.getText());
-		showMessage(result ? "File " + name + " saved successfully!" : "File save failed.");
+		if (result)
+		{
+			logger.info("File " + name + " saved successfully!" );
+			showMessage("File " + name + " saved successfully!" );
+		}
+		else
+		{
+			logger.error("File save failed.");
+			showMessage("File save failed.");
+		}
+
 		openFileList();
 	}
 
@@ -411,6 +439,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 
 		if (foundWords == null || foundWords.isEmpty()) {
 			showMessage("No results found for: " + word);
+			logger.error("No results found for: " + word);
 		} else {
 			showSearchResults(foundWords);
 		}
@@ -477,7 +506,17 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		boolean result = bo.deleteFile(id);
 		openFileList();
 		fileFrame.dispose();
-		showMessage(result ? "File deleted successfully!" : "File deletion failed.");
+		if (result)
+		{
+			logger.info("File " + name + " deleted successfully!" );
+			showMessage("File " + name + " deleted successfully!" );
+		}
+		else
+		{
+			logger.error("File deletion failed.");
+			showMessage("File deletion failed.");
+		}
+
 		openFileList();
 	}
 
@@ -485,6 +524,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		List<FileDTO> files = bo.getFiles();
 		if (files == null || files.isEmpty()) {
 			showMessage("Files not found");
+			logger.error("Files not found");
 			return;
 		}
 
@@ -525,7 +565,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					try {
 						file = bo.getFile(id);
 					} catch (RemoteException e1) {
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 						return;
 					}
 					try {
@@ -538,9 +578,9 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 										Thread.sleep(10000);
 										saveFile();
 									} catch (RemoteException e) {
-										e.printStackTrace();
+										logger.error(e.getMessage());
 									} catch (InterruptedException e) {
-										e.printStackTrace();
+										logger.error(e.getMessage());
 									}
 								}
 							});
@@ -552,7 +592,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 						} else {
 						}
 					} catch (Exception e1) {
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 						return;
 					}
 				} else if (e.getClickCount() == 1) {
@@ -566,7 +606,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					try {
 						file = bo.getFile(id);
 					} catch (RemoteException e1) {
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 						return;
 					}
 					try {
@@ -576,12 +616,10 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 							for (int i = 0; i < file.getPages().size(); ++i) {
 								allDocContent += file.getPages().get(i).getContent();
 							}
-							//System.out.println(allDocContent);
 						} else {
 						}
 					} catch (Exception e1) {
-						// TODO Auto-generated catch block
-						e1.printStackTrace();
+						logger.error(e1.getMessage());
 						return;
 					}
 				}
@@ -641,6 +679,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.error("Please select a file first.");
 					return;
 				}
 //    	allDocContent = bo.removeDiacritics(allDocContent);
@@ -649,6 +688,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					lemmas = bo.extractLemmas(allDocContent);
 				} catch (RemoteException e) {
 					showMessage("Couldn't fetch Lemmatization.");
+					logger.error("Couldn't fetch Lemmatization.");
 					return;
 				}
 				showStats(lemmas, false, lemmaFrame);
@@ -663,6 +703,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.error("Please select a file first.");
 					return;
 				}
 				// allDocContent = bo.removeDiacritics(allDocContent);
@@ -671,6 +712,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					postTags = bo.extractPOSTags(allDocContent);
 				} catch (RemoteException e) {
 					showMessage("Couldn't fetch POS Tags.");
+					logger.error("Please select a file first.");
 					return;
 				}
 				HashMap<String, String> postTags2 = new HashMap<>();
@@ -692,6 +734,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.error("Please select a file first.");
 					return;
 				}
 //    	allDocContent = bo.removeDiacritics(allDocContent);
@@ -700,6 +743,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					roots = bo.extractRoots(allDocContent);
 				} catch (RemoteException e) {
 					showMessage("Couldn't fetch Root.");
+					logger.error("Couldn't fetch Root.");
 					return;
 				}
 				showStats(roots, false, rootFrame);
@@ -714,6 +758,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.error("Please select a file first.");
 					return;
 				}
 //    	allDocContent = bo.removeDiacritics(allDocContent);
@@ -723,6 +768,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					showStats(stems, false, stemFrame);
 				} catch (RemoteException e) {
 					showMessage("Couldn't fetch Stemming.");
+					logger.error("Couldn't fetch Stemming.");
 					return;
 				}
 			}
@@ -736,6 +782,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.error("Please select a file first.");
 					return;
 				}
 //    	allDocContent = bo.removeDiacritics(allDocContent);
@@ -749,6 +796,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					showStats(segments2, true, segmentFrame);
 				} catch (RemoteException e) {
 					showMessage("Couldn't fetch Segments.");
+					logger.error("Couldn't fetch Segments.");
 					return;
 				}
 
@@ -795,6 +843,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.error("Please select a file first.");
 					return;
 				}
 
@@ -804,6 +853,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					pkPklResults = bo.getPairWiseFrequency(bo.getFile(id).getPages());
 				} catch (RemoteException e) {
 					showMessage("Couldn't fetch PMI/PKL.");
+					logger.error("Couldn't fetch PMI/PKL.");
 					return;
 				}
 
@@ -845,6 +895,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 			public void run() {
 				if (allDocContent == null) {
 					showMessage("Please select a file first.");
+					logger.error("Please select a file first.");
 					return;
 				}
 				String word = JOptionPane.showInputDialog("Enter Word: ");
@@ -859,6 +910,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					}
 				} catch (RemoteException e) {
 					showMessage("Couldn't calculate TF/IDF.");
+					logger.error("Couldn't calculate TF/IDF.");
 					return;
 				}
 
@@ -866,6 +918,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					showMessage("Word: " + word + " TF/IDF value: " + bo.tfIdf(allDocContent, pageContent, word));
 				} catch (RemoteException e) {
 					showMessage("Couldn't calculate TF/IDF.");
+					logger.error("Couldn't calculate TF/IDF.");
 					return;
 				}
 			}
