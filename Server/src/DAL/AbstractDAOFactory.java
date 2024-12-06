@@ -4,7 +4,13 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import BLL.KalimaEditorBO;
+
 public abstract class AbstractDAOFactory implements iDAOFactory {
+	private static final Logger logger = LogManager.getLogger(KalimaEditorBO.class);
 	private static iDAOFactory instance = null;
 
 	public static final iDAOFactory getInstance() {
@@ -21,9 +27,9 @@ public abstract class AbstractDAOFactory implements iDAOFactory {
 				instance = (iDAOFactory) clazz.getDeclaredConstructor().newInstance(); // Instantiate class
 
 			} catch (IOException e) {
-				e.printStackTrace();
+				logger.error(e.getMessage());
 			} catch (Exception e) {
-				e.printStackTrace();
+				logger.error(e.getMessage());
 			}
 		}
 		return instance;

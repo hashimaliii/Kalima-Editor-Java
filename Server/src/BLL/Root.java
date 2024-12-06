@@ -3,10 +3,14 @@ package BLL;
 import java.util.HashMap;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import net.oujda_nlp_team.AlKhalil2Analyzer;
 
 public class Root {
 
+	private static final Logger logger = LogManager.getLogger(POSTagging.class);
     // Extracts the root for each word in the given text
     public static HashMap<String, String> extractRoots(String text) {
         HashMap<String, String> roots = new HashMap<>();
@@ -28,10 +32,10 @@ public class Root {
                     }
                 }
             } else {
-                System.err.println("Failed to initialize AlKhalil2Analyzer.");
+            	logger.error("Failed to initialize AlKhalil2Analyzer.");
             }
         } catch (Exception e) {
-            System.err.println("Error while extracting roots: " + e.getMessage());
+        	logger.error("Error while extracting roots: " + e.getMessage());
         }
         return roots;
     }

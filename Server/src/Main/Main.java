@@ -1,11 +1,12 @@
 package Main;
 
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.util.Properties;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import BLL.BO;
 import BLL.KalimaEditorBO;
@@ -18,6 +19,7 @@ import DAL.iDAOFacade;
 
 public class Main {
 
+	private static final Logger logger = LogManager.getLogger(Main.class);
 	public static void main(String[] args) {
 
 		try {
@@ -37,9 +39,9 @@ public class Main {
 			int rmiPort = Integer.parseInt(prop.getProperty("RMI.PORT"));
 			Registry registry = LocateRegistry.createRegistry(rmiPort);
 			registry.rebind("BO", bo);
-			System.out.println("Server is live");
+			logger.info("Server is live");
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 	}
 }
