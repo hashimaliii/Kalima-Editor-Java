@@ -22,7 +22,8 @@ public class Main {
 			prop.load(propsInput);
 
 			int rmiPort = Integer.parseInt(prop.getProperty("RMI.PORT"));
-			Registry registry = LocateRegistry.getRegistry("localhost", rmiPort);
+			String host = prop.getProperty("RMI.HOST");
+			Registry registry = LocateRegistry.getRegistry(host, rmiPort);
 			iBO bo = (iBO) registry.lookup("BO");
 
 			// Presentation Layer Objects
