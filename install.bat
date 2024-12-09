@@ -199,7 +199,7 @@ set "LAUNCH4J_PATH=C:\Program Files (x86)\Launch4j\launch4j.exe"
 
 REM Run Launch4j
 echo Creating EXE from JAR...
-"%LAUNCH4J_PATH%" "%LAUNCH4J_CONFIG_PATH%"
+"%LAUNCH4J_PATH%" "%INSTALL_DIR%\%LAUNCH4J_CONFIG_PATH%"
 
 if %errorlevel% neq 0 (
     echo EXE creation failed.
