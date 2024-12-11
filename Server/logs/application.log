@@ -6,3 +6,172 @@
 2024-12-09 23:17:36.402 [main] INFO  Main.Main - Server is live
 2024-12-09 23:46:23.320 [main] INFO  Main.Main - Server is live
 2024-12-09 23:46:31.599 [RMI TCP Connection(2)-192.168.241.1] INFO  BLL.BO - Client Registered
+2024-12-11 14:17:00.918 [main] INFO  Main.Main - Server is live
+2024-12-11 14:17:29.820 [main] ERROR Main.Main - Port already in use: 1190; nested exception is: 
+	java.net.BindException: Address already in use: JVM_Bind
+2024-12-11 14:18:04.209 [RMI TCP Connection(2)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:17:01.052 [main] INFO  Main.Main - Server is live
+2024-12-11 15:17:09.388 [RMI TCP Connection(2)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:18:03.583 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:18:08.034 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:18:11.182 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:20:58.909 [main] INFO  Main.Main - Server is live
+2024-12-11 15:21:05.467 [RMI TCP Connection(2)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:22:00.658 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :11 row not updated
+2024-12-11 15:22:04.994 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :11 row not updated
+2024-12-11 15:22:35.608 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :13 row not updated
+2024-12-11 15:22:44.070 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :13 row not updated
+2024-12-11 15:22:59.333 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - (conn=82) Column 'content' cannot be null
+2024-12-11 15:24:15.116 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :10 row not updated
+2024-12-11 15:24:31.984 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :10 row not updated
+2024-12-11 15:25:03.321 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :10 row not updated
+2024-12-11 15:25:32.532 [RMI TCP Connection(2)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :10 row not updated
+2024-12-11 15:26:59.679 [RMI TCP Connection(4)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :45 row not updated
+2024-12-11 15:28:22.295 [RMI TCP Connection(5)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :45 row not updated
+2024-12-11 15:28:39.751 [RMI TCP Connection(7)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:30:11.419 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:30:27.803 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - page :2 row not updated
+2024-12-11 15:30:42.205 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:30:46.779 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:34:38.666 [RMI TCP Connection(10)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:35:12.284 [RMI TCP Connection(12)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:37:11.719 [RMI TCP Connection(14)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:38:05.609 [RMI TCP Connection(16)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:41:06.395 [RMI TCP Connection(18)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:42:28.747 [RMI TCP Connection(20)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:43:31.159 [RMI TCP Connection(22)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:43:38.505 [RMI TCP Connection(22)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:43:43.878 [RMI TCP Connection(22)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:43:51.640 [RMI TCP Connection(22)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:43:56.724 [RMI TCP Connection(22)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:44:37.903 [RMI TCP Connection(24)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:45:22.612 [RMI TCP Connection(24)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:45:26.654 [RMI TCP Connection(24)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:45:29.867 [RMI TCP Connection(24)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:45:41.965 [RMI TCP Connection(24)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:45:48.148 [RMI TCP Connection(24)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:45:53.769 [RMI TCP Connection(24)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 15:49:20.136 [RMI TCP Connection(26)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:53:30.440 [RMI TCP Connection(28)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:55:52.504 [RMI TCP Connection(30)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 15:57:23.713 [RMI TCP Connection(32)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:03:19.984 [RMI TCP Connection(34)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:04:36.228 [RMI TCP Connection(36)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:09:28.919 [RMI TCP Connection(39)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:12:47.893 [RMI TCP Connection(41)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:31:04.523 [RMI TCP Connection(47)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:34:12.866 [RMI TCP Connection(50)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:35:54.582 [RMI TCP Connection(54)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:35:56.815 [RMI TCP Connection(52)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 16:50:53.378 [RMI TCP Connection(56)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:20:41.445 [RMI TCP Connection(63)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:27:33.402 [RMI TCP Connection(67)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:28:26.211 [RMI TCP Connection(69)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:30:10.054 [RMI TCP Connection(71)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:32:52.203 [RMI TCP Connection(73)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:38:13.749 [RMI TCP Connection(76)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:40:04.459 [RMI TCP Connection(78)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:41:53.448 [RMI TCP Connection(80)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:43:34.936 [RMI TCP Connection(82)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:48:48.962 [RMI TCP Connection(84)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:51:00.367 [RMI TCP Connection(86)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:51:51.849 [RMI TCP Connection(88)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:52:12.433 [RMI TCP Connection(90)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:53:41.659 [RMI TCP Connection(92)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:55:56.641 [RMI TCP Connection(95)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:57:04.517 [RMI TCP Connection(97)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:57:40.179 [RMI TCP Connection(99)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:58:13.541 [main] INFO  Main.Main - Server is live
+2024-12-11 17:58:21.031 [RMI TCP Connection(2)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 17:59:33.039 [RMI TCP Connection(6)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:01:01.732 [RMI TCP Connection(8)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:01:16.860 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:18.013 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:28.543 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - (conn=1082) Connection is closed
+2024-12-11 18:01:31.282 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - (conn=1085) Connection is closed
+2024-12-11 18:01:34.113 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:35.274 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:36.392 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:37.514 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:56.358 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:57.470 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:58.576 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:01:59.696 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:00.805 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:01.393 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - (conn=1140) Connection is closed
+2024-12-11 18:02:01.393 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - null
+2024-12-11 18:02:04.684 [RMI TCP Connection(9)-192.168.0.182] ERROR BLL.KalimaEditorBO - (conn=1147) Connection is closed
+2024-12-11 18:02:08.894 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:10.653 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:12.176 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:14.236 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:16.403 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:18.550 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:20.292 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:21.906 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:23.381 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:24.927 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:26.363 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:27.758 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:29.160 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:30.511 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:31.894 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:33.308 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:34.712 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:35.999 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:37.313 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:38.551 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:39.751 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:41.437 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:42.887 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:44.201 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:49.129 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:51.898 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:53.512 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:55.479 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:02:57.633 [RMI TCP Connection(8)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:08:37.574 [RMI TCP Connection(11)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:11:06.485 [RMI TCP Connection(13)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:15:25.499 [RMI TCP Connection(15)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:16:29.344 [RMI TCP Connection(17)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:17:50.363 [RMI TCP Connection(19)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:19:26.875 [RMI TCP Connection(21)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:20:23.081 [RMI TCP Connection(23)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:20:39.936 [RMI TCP Connection(24)-192.168.0.182] ERROR BLL.KalimaEditorBO - (conn=1338) Connection is closed
+2024-12-11 18:21:16.459 [RMI TCP Connection(23)-192.168.0.182] ERROR BLL.KalimaEditorBO - (conn=1351) Connection is closed
+2024-12-11 18:21:16.460 [RMI TCP Connection(23)-192.168.0.182] ERROR BLL.KalimaEditorBO - null
+2024-12-11 18:21:17.171 [RMI TCP Connection(23)-192.168.0.182] ERROR BLL.KalimaEditorBO - (conn=1354) Connection is closed
+2024-12-11 18:21:17.171 [RMI TCP Connection(23)-192.168.0.182] ERROR BLL.KalimaEditorBO - null
+2024-12-11 18:26:43.207 [RMI TCP Connection(27)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:28:53.287 [RMI TCP Connection(27)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:29:00.317 [RMI TCP Connection(27)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:29:04.293 [RMI TCP Connection(28)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 18:37:14.449 [RMI TCP Connection(30)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:37:54.065 [RMI TCP Connection(32)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:40:03.515 [RMI TCP Connection(34)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:43:55.255 [RMI TCP Connection(36)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:54:46.315 [RMI TCP Connection(38)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:55:30.996 [RMI TCP Connection(40)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:56:23.687 [RMI TCP Connection(43)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 18:57:40.065 [RMI TCP Connection(45)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:09:51.224 [RMI TCP Connection(47)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:11:27.443 [RMI TCP Connection(49)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:12:04.407 [RMI TCP Connection(51)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:12:18.427 [RMI TCP Connection(51)-192.168.0.182] ERROR BLL.KalimaEditorBO - file row not updated
+2024-12-11 19:23:29.018 [RMI TCP Connection(53)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:25:40.761 [RMI TCP Connection(55)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:32:56.070 [RMI TCP Connection(57)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:34:06.401 [RMI TCP Connection(59)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:34:40.043 [RMI TCP Connection(61)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:36:20.587 [RMI TCP Connection(63)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:37:03.745 [RMI TCP Connection(65)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:39:10.997 [RMI TCP Connection(67)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:42:32.096 [RMI TCP Connection(69)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:47:08.290 [RMI TCP Connection(71)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:53:07.506 [RMI TCP Connection(74)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:53:52.029 [RMI TCP Connection(76)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 19:56:13.219 [RMI TCP Connection(79)-192.168.0.182] INFO  BLL.BO - Client Registered
+2024-12-11 20:27:48.023 [main] INFO  Main.Main - Server is live
+2024-12-11 20:27:55.411 [RMI TCP Connection(2)-192.168.1.11] INFO  BLL.BO - Client Registered
+2024-12-11 20:29:43.715 [RMI TCP Connection(4)-192.168.1.11] INFO  BLL.BO - Client Registered
+2024-12-11 20:30:30.512 [RMI TCP Connection(6)-192.168.1.11] INFO  BLL.BO - Client Registered

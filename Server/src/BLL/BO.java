@@ -2,6 +2,7 @@ package BLL;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,11 @@ import Common.iPLFacade;
 
 public class BO extends UnicastRemoteObject implements iBO {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -5780592144157560902L;
+	
 	private static final Logger logger = LogManager.getLogger(BO.class);
 	iKalimaEditorBO kalimaEditorBO;
 	iPLFacade currClient;
@@ -46,8 +52,16 @@ public class BO extends UnicastRemoteObject implements iBO {
 
 	@Override
 	public int importFiles(List<FileDTO> files) throws RemoteException {
-		int fileCount = kalimaEditorBO.importFiles(files);
-		notify("Files Imported");
+		int fileCount = 0;
+		int progress = 0;
+		for (FileDTO file : files) {
+			List<FileDTO> f = new ArrayList<>();
+			f.add(file);
+			fileCount += kalimaEditorBO.importFiles(f);
+			progress++;
+			notifyImportProgress(progress);
+		}	
+		notify("Import Completed");
 		return fileCount;
 	}
 
@@ -148,5 +162,10 @@ public class BO extends UnicastRemoteObject implements iBO {
 	
 	public void notify(String text) throws RemoteException {
 		this.currClient.showMessage(text);
+	}
+
+	@Override
+	public void notifyImportProgress(int progress) throws RemoteException {
+		this.currClient.notifyImportProgress(progress);
 	}
 }

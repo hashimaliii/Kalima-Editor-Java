@@ -8,6 +8,10 @@ import Common.iViewGUIPO;
 
 public class PLFacade extends UnicastRemoteObject implements iPLFacade {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1838882040991601147L;
 	iViewGUIPO viewGUIPO;
 	
 	public PLFacade(iViewGUIPO viewGUIPO) throws RemoteException {
@@ -77,6 +81,11 @@ public class PLFacade extends UnicastRemoteObject implements iPLFacade {
 	@Override
 	public void showMessage(String message) throws RemoteException {
 		viewGUIPO.showMessage(message);
+	}
+
+	@Override
+	public void notifyImportProgress(int progress) throws RemoteException {
+		viewGUIPO.notifyImportProgress(progress);
 	}
 
 }

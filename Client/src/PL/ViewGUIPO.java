@@ -1,6 +1,5 @@
 package PL;
 
-import org.apache.logging.log4j.*;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
@@ -17,17 +16,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import Common.FileDTO;
 import Common.PageDTO;
@@ -36,6 +42,9 @@ import Common.iBO;
 import Common.iViewGUIPO;
 
 public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
+	
+	private ScheduledExecutorService autosaveScheduler;
+	private Runnable autosaveTask;
 	
 	private static final Logger logger = LogManager.getLogger(ViewGUIPO.class);
 	private static final long serialVersionUID = -314584299965454575L;
@@ -48,7 +57,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 	private JFrame mainFrame, fileFrame, transFrame, statsFrame, lemmaFrame, posFrame, stemFrame, rootFrame, segmentFrame,  analyticsFrame;
 	private JPanel mainPanel;
 	private JTextArea fileTextArea, transTextArea, title;
-	private JLabel label;
+	private JLabel label, saveLabel;
 	private JButton createFileButton, importFileButton, saveFileButton, deleteFileButton, openListFileButton,
 			transliterateFileButton, nextButton, prevButton, searchWordButton, extractLemmasButton,
 			extractPOSTagsButton, extractRootsButton, stemTextButton, segmentTextButton, pkPklButton, tfIdfButton;
@@ -57,6 +66,8 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 	private int id;
 
 	private Thread browseThread, saveThread;
+	
+	JProgressBar importProgressBar;
 
 	public ViewGUIPO(iBO bo) throws RemoteException {
 		this.bo = bo;
@@ -75,11 +86,13 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 						logger.error(e1.getMessage());
 					}
 				}
+				stopAutoSave();
 			}
 		});
 		fileFrame.addWindowListener(new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent e) {
+				stopAutoSave();
 				transFrame.dispose();
 				statsFrame.dispose();
 				analyticsFrame.dispose();
@@ -127,7 +140,14 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		segmentTextButton = new JButton("Segment Text");
 		pkPklButton = new JButton("PK-PKL");
 		tfIdfButton = new JButton("TF-IDF");
+		
 
+		importProgressBar = new JProgressBar(0, 100);
+		importProgressBar.setStringPainted(true);
+	    importProgressBar.setValue(0);
+		importProgressBar.setVisible(true);
+		mainPanel.add(importProgressBar, new GridBagConstraints());
+		
 		extractLemmasButton.setVisible(false);
 		extractPOSTagsButton.setVisible(false);
 		extractRootsButton.setVisible(false);
@@ -175,6 +195,9 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		segmentFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		segmentFrame.setSize(800, 600);
 		segmentFrame.setLocationRelativeTo(null);
+
+		saveLabel = new JLabel("Saving...");
+		saveLabel.setVisible(false);
 	}
 
 	public void setupUI() {
@@ -211,6 +234,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		fileFrame.add(topButtonPanel, BorderLayout.NORTH);
 		fileFrame.add(fileScrollPane, BorderLayout.CENTER);
 		fileFrame.add(labelAndNavPanel, BorderLayout.SOUTH);
+		fileFrame.add(saveLabel, BorderLayout.EAST);
 
 		transFrame.setLayout(new BorderLayout());
 		transFrame.add(transScrollPane, BorderLayout.NORTH);
@@ -386,10 +410,16 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 				List<FileDTO> files = BrowseFiles.browseFiles();
 				int result;
 				try {
+					importProgressBar.setMaximum(files.size());
+					importProgressBar.setStringPainted(true);
+					importProgressBar.setVisible(true);
 					result = bo.importFiles(files);
 				} catch (RemoteException e) {
 					logger.error(e.getMessage());
 					return;
+				} finally {
+					importProgressBar.setVisible(false);
+					importProgressBar.setValue(0);
 				}
 
 				if (result > 0) {
@@ -416,20 +446,34 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 	}
 
 	public synchronized void saveFile() throws RemoteException {
+		saveLabel.setVisible(true);
 		int file_id = id;
 		int page_number = index + 1;
-		boolean result = bo.updateFile(file_id, page_number, name, fileTextArea.getText());
+		String name = this.name;
+		String content = fileTextArea.getText();
+		try {
+			Thread.sleep(250);
+		} catch (InterruptedException e) {
+			logger.error(e.getMessage());
+		}
+		boolean result = bo.updateFile(file_id, page_number, name, content);
 		if (result)
 		{
 			logger.info("File " + name + " saved successfully!" );
-			showMessage("File " + name + " saved successfully!" );
+			saveLabel.setText("File " + name + " saved successfully!");
 		}
 		else
 		{
 			logger.error("File save failed.");
-			showMessage("File save failed.");
+			saveLabel.setText("File save failed.");
 		}
-
+		try {
+			Thread.sleep(250);
+		} catch (InterruptedException e) {
+			logger.error(e.getMessage());
+		}
+		saveLabel.setVisible(false);
+		saveLabel.setText("Saving...");
 		openFileList();
 	}
 
@@ -556,6 +600,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		table.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				if (e.getClickCount() == 2) {
+					index = 0;
 					JTable target = (JTable) e.getSource();
 					int row = target.getSelectedRow();
 					String st_id = target.getModel().getValueAt(row, 0).toString();
@@ -570,25 +615,14 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					}
 					try {
 						if (file != null) {
+							stopAutoSave();
 							fileFrame.setVisible(true);
-							saveThread = new Thread(new Runnable() {
-								@Override
-								public void run() {
-									try {
-										Thread.sleep(10000);
-										saveFile();
-									} catch (RemoteException e) {
-										logger.error(e.getMessage());
-									} catch (InterruptedException e) {
-										logger.error(e.getMessage());
-									}
-								}
-							});
-							saveThread.start();
+							fileFrame.setTitle(name);
 							fileTextArea.setText(file.getPages().get(index).getContent());
 							labelText = "Page: " + ++index + " out of " + file.getPages().size();
 							index--;
 							label.setText(labelText);
+							startAutosave();
 						} else {
 						}
 					} catch (Exception e1) {
@@ -601,7 +635,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 					int row = target.getSelectedRow();
 					String st_id = target.getModel().getValueAt(row, 0).toString();
 					id = Integer.parseInt(st_id);
-					name = target.getValueAt(row, 0).toString();
+					name = target.getValueAt(row, 1).toString();
 
 					try {
 						file = bo.getFile(id);
@@ -653,7 +687,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 
 	public void viewNextPage() throws RemoteException {
 		if (index + 1 < file.getPages().size()) {
-
+			saveFile();
 			index++;
 			fileTextArea.setText(file.getPages().get(index).getContent());
 			labelText = "Page: " + ++index + " out of " + file.getPages().size();
@@ -928,5 +962,35 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 
 	public void showMessage(String message) {
 		JOptionPane.showMessageDialog(mainFrame, message);
+	}
+	
+	public void notifyImportProgress(int progress) {
+		importProgressBar.setValue(progress);
+	}
+	
+	private void startAutosave() {
+		autosaveScheduler = Executors.newSingleThreadScheduledExecutor();
+	    if (autosaveTask != null) {
+	        stopAutoSave(); // Stop any existing autosave task
+	    }
+	    
+	    autosaveTask = () -> {
+	        try {
+	            saveFile(); // Call the saveFile method
+	        } catch (RemoteException e) {
+	            logger.error("Autosave failed: " + e.getMessage());
+	        }
+	    };
+	    
+	    // Schedule the autosave task to run every 10 seconds
+	    autosaveScheduler.scheduleAtFixedRate(autosaveTask, 10, 10, TimeUnit.SECONDS);
+	}
+
+	// Method to stop the autosave task
+	private void stopAutoSave() {
+	    if (autosaveTask != null) {
+	        autosaveScheduler.shutdownNow();
+	        autosaveTask = null; // Clear the task
+	    }
 	}
 }

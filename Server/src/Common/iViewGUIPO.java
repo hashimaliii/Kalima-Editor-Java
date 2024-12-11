@@ -17,4 +17,5 @@ public interface iViewGUIPO extends Remote {
 	void viewNextPage() throws RemoteException ;
 	void viewPrevPage() throws RemoteException ;
 	void showMessage(String message) throws RemoteException ;
+	void notifyImportProgress(int progress) throws RemoteException ;
 }

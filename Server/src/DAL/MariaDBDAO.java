@@ -336,6 +336,7 @@ public class MariaDBDAO implements iDAO {
 			if (result) {
 				count++;
 			}
+			
 		}
 		return count;
 	}
