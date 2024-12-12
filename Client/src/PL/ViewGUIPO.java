@@ -5,6 +5,7 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.Rectangle;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
@@ -146,7 +147,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		importProgressBar.setStringPainted(true);
 	    importProgressBar.setValue(0);
 		importProgressBar.setVisible(true);
-		mainPanel.add(importProgressBar, new GridBagConstraints());
+		//mainPanel.add(importProgressBar, new GridBagConstraints());
 		
 		extractLemmasButton.setVisible(false);
 		extractPOSTagsButton.setVisible(false);
@@ -225,6 +226,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		JPanel labelAndNavPanel = new JPanel();
 		labelAndNavPanel.setLayout(new BorderLayout());
 		labelAndNavPanel.add(label, BorderLayout.NORTH);
+		labelAndNavPanel.add(saveLabel, BorderLayout.EAST);
 
 		JPanel navPanel = new JPanel(new FlowLayout());
 		navPanel.add(prevButton);
@@ -234,7 +236,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		fileFrame.add(topButtonPanel, BorderLayout.NORTH);
 		fileFrame.add(fileScrollPane, BorderLayout.CENTER);
 		fileFrame.add(labelAndNavPanel, BorderLayout.SOUTH);
-		fileFrame.add(saveLabel, BorderLayout.EAST);
+		//fileFrame.add(saveLabel, BorderLayout.EAST);
 
 		transFrame.setLayout(new BorderLayout());
 		transFrame.add(transScrollPane, BorderLayout.NORTH);
@@ -265,6 +267,10 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 		gbc.gridx = 9;
 		mainPanel.add(pkPklButton, gbc);
 		// gbc.gridx = 10; mainPanel.add(tfIdfButton, gbc);
+		
+		JPanel progressPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+	    progressPanel.add(importProgressBar);
+	    mainFrame.add(progressPanel, BorderLayout.SOUTH);
 	}
 
 	public void addActionListeners() {
@@ -687,7 +693,18 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 
 	public void viewNextPage() throws RemoteException {
 		if (index + 1 < file.getPages().size()) {
-			saveFile();
+			stopAutoSave();
+			Thread thread = new Thread(new Runnable() {
+				@Override
+				public void run() {
+					try {
+						saveFile();
+					} catch (RemoteException e) {
+						logger.error(e.getMessage());
+					}
+				}
+			});
+			thread.start();
 			index++;
 			fileTextArea.setText(file.getPages().get(index).getContent());
 			labelText = "Page: " + ++index + " out of " + file.getPages().size();
@@ -698,7 +715,19 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 
 	public void viewPrevPage() throws RemoteException {
 		if (index - 1 >= 0 && index - 1 < file.getPages().size()) {
-			saveFile();
+			stopAutoSave();
+			Thread thread = new Thread(new Runnable() {
+				@Override
+				public void run() {
+					try {
+						saveFile();
+					} catch (RemoteException e) {
+						logger.error(e.getMessage());
+					}
+				}
+			});
+			thread.start();
+			
 			index--;
 			fileTextArea.setText(file.getPages().get(index).getContent());
 			labelText = "Page: " + ++index + " out of " + file.getPages().size();
