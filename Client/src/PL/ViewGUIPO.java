@@ -693,18 +693,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 
 	public void viewNextPage() throws RemoteException {
 		if (index + 1 < file.getPages().size()) {
-			stopAutoSave();
-			Thread thread = new Thread(new Runnable() {
-				@Override
-				public void run() {
-					try {
-						saveFile();
-					} catch (RemoteException e) {
-						logger.error(e.getMessage());
-					}
-				}
-			});
-			thread.start();
+			saveFile();
 			index++;
 			fileTextArea.setText(file.getPages().get(index).getContent());
 			labelText = "Page: " + ++index + " out of " + file.getPages().size();
@@ -715,19 +704,7 @@ public class ViewGUIPO extends UnicastRemoteObject implements iViewGUIPO {
 
 	public void viewPrevPage() throws RemoteException {
 		if (index - 1 >= 0 && index - 1 < file.getPages().size()) {
-			stopAutoSave();
-			Thread thread = new Thread(new Runnable() {
-				@Override
-				public void run() {
-					try {
-						saveFile();
-					} catch (RemoteException e) {
-						logger.error(e.getMessage());
-					}
-				}
-			});
-			thread.start();
-			
+			saveFile();
 			index--;
 			fileTextArea.setText(file.getPages().get(index).getContent());
 			labelText = "Page: " + ++index + " out of " + file.getPages().size();

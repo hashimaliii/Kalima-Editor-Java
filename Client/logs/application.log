@@ -1105,3 +1105,51 @@
 2024-12-12 12:53:26.976 [Thread-49] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
 2024-12-12 12:53:37.735 [Thread-50] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
 2024-12-12 12:53:38.896 [Thread-51] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:55:36.389 [Thread-3] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:37.708 [Thread-4] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:38.989 [Thread-5] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:40.231 [Thread-8] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:41.343 [Thread-7] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:42.625 [Thread-6] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:43.589 [Thread-13] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:44.782 [Thread-12] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:47.268 [Thread-12] ERROR PL.ViewGUIPO - Files not found
+2024-12-12 12:55:47.579 [Thread-11] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:48.713 [Thread-10] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:50.520 [Thread-10] ERROR PL.ViewGUIPO - Files not found
+2024-12-12 12:55:50.821 [Thread-9] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:53.260 [Thread-14] INFO  PL.ViewGUIPO - File New Text Document (2).txt saved successfully!
+2024-12-12 12:55:59.632 [Thread-15] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:00.731 [Thread-16] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:01.959 [Thread-17] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:03.179 [Thread-18] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:04.402 [Thread-19] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:05.723 [Thread-20] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:06.987 [Thread-21] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:09.069 [Thread-22] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:10.718 [Thread-23] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:12.119 [Thread-24] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:13.433 [Thread-25] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:15.087 [Thread-26] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:16.875 [Thread-27] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:18.433 [Thread-28] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:19.774 [Thread-29] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:21.089 [Thread-30] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:56:41.390 [AWT-EventQueue-0] INFO  PL.ViewGUIPO - File quran-simple.txt deleted successfully!
+2024-12-12 12:56:50.201 [pool-7-thread-1] ERROR PL.ViewGUIPO - File save failed.
+2024-12-12 12:56:58.581 [Thread-31] INFO  PL.ViewGUIPO - 1 out of 1 Files imported successfully!
+2024-12-12 12:57:00.213 [pool-7-thread-1] ERROR PL.ViewGUIPO - File save failed.
+2024-12-12 12:57:04.658 [Thread-33] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:06.053 [Thread-34] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:07.377 [Thread-35] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:09.916 [Thread-36] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:11.821 [Thread-37] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:13.082 [Thread-38] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:14.299 [Thread-39] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:15.487 [Thread-40] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:16.651 [Thread-41] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:17.837 [Thread-42] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:23.694 [Thread-43] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:24.958 [Thread-44] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:26.195 [Thread-45] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
+2024-12-12 12:57:27.435 [Thread-46] INFO  PL.ViewGUIPO - File quran-simple.txt saved successfully!
